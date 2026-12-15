@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stable and efficient reduced-order models for wave-based room acoustics.">
+  <title>PhD Research | Satish Bonthu</title>
+  <link rel="stylesheet" href="../portfolio.css?v=field-notes">
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Portfolio">
+      <a href="../index.html" target="_blank" rel="noopener">Home</a>
+      <a href="../research/index.html" target="_blank" rel="noopener" aria-current="page">PhD Research</a>
+      <a href="../consulting/index.html" target="_blank" rel="noopener">Consulting</a>
+      <a href="../interactive-labs/index.html" target="_blank" rel="noopener">Interactive Labs</a>
+      <a href="../career-archive/index.html" target="_blank" rel="noopener">Grand Repo</a>
+    </nav>
+    <div class="wrap page-hero"><h1>PhD Research</h1></div>
+  </header>
+  <main class="wrap">
+    <section id="research">
+      <div class="reading">
+        <p>A wave-based simulation can predict how sound travels and decays in a room, but repeated simulations become expensive when you change the wall materials or other inputs. I build reduced-order models to make those repeated predictions faster while preserving the acoustic behavior that matters.</p>
+      </div>
+      <div class="cards">
+        <article>
+          <h3>Published research on numerical stability</h3>
+          <dl class="case-details">
+            <dt>Problem</dt>
+            <dd>Model reduction can introduce unstable pressure growth in time-domain room simulations.</dd>
+            <dt>Proposed solution</dt>
+            <dd>Preserve the structure of the acoustic equations during reduction.</dd>
+            <dt>How it was approached</dt>
+            <dd>Tested against full-order simulations with rigid and absorbing boundaries.</dd>
+            <dt>Level of difficulty</dt>
+            <dd>Advanced · Coupled boundary dynamics and stability after projection.</dd>
+            <dt>Value and takeaway</dt>
+            <dd>Demonstrates a route to faster, stable predictions in the tested cases.</dd>
+            <dt>Sustainability</dt>
+            <dd>Lower compute time can reduce computational demand for repeated studies.</dd>
+          </dl>
+          <p><a href="https://doi.org/10.1002/nme.70295" target="_blank" rel="noopener">Read the open-access paper</a></p>
+        </article>
+        <article>
+          <h3>Ongoing research on changing room materials</h3>
+          <dl class="case-details">
+            <dt>Problem</dt>
+            <dd>Changing wall absorption typically requires another full simulation.</dd>
+            <dt>Proposed solution</dt>
+            <dd>Use a shared reduced basis across a range of wall impedances.</dd>
+            <dt>How it was approached</dt>
+            <dd>Compare predictions at unseen in-range impedances with full-order responses.</dd>
+            <dt>Level of difficulty</dt>
+            <dd>Advanced · The basis must capture how decay changes across materials.</dd>
+            <dt>Value and takeaway</dt>
+            <dd>Could make material comparisons faster during acoustic design.</dd>
+          </dl>
+          <p class="case-status">Work in progress · Unreviewed. Shared to illustrate the research direction. Constructive questions and feedback are welcome.</p>
+          <p><a href="https://acute.hi.is/projects/reduced-order-modeling-rom-of-room-acoustic-simulations/" target="_blank" rel="noopener">See the research project at ACUTE</a></p>
+        </article>
+        <article>
+          <h3>Non-intrusive modeling and data sparsity</h3>
+          <dl class="case-details">
+            <dt>Problem</dt>
+            <dd>A surrogate can lose accuracy in poorly sampled material settings.</dd>
+            <dt>Proposed solution</dt>
+            <dd>Combine proper orthogonal decomposition with regression.</dd>
+            <dt>How it was approached</dt>
+            <dd>Use full-order room simulations to assess how training coverage affects predictions.</dd>
+            <dt>Level of difficulty</dt>
+            <dd>Advanced · Sparse regions are hard to diagnose as the number of inputs grows.</dd>
+            <dt>Value and takeaway</dt>
+            <dd>Shows where targeted training simulations can improve prediction accuracy.</dd>
+          </dl>
+          <p class="case-status">SSRN preprint · Unreviewed manuscript. Shared for research discussion. Constructive feedback is welcome.</p>
+          <p><a href="https://doi.org/10.2139/ssrn.7412273" target="_blank" rel="noopener">Read the SSRN preprint</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://github.com/Satish-Bonthu" target="_blank" rel="noopener">Satish Bonthu on GitHub</a>
+  </footer>
+</body>
+</html>
