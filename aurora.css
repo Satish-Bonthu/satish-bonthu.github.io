@@ -1,0 +1,91 @@
+#profile .panels{display:flex;gap:4px;margin-top:20px}
+.study{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;isolation:isolate;background:#092c30;color:#fff9eb;padding:2.1vw;min-height:clamp(520px,43vw,880px);overflow:hidden;transition:flex .65s cubic-bezier(.22,.75,.15,1)}
+.study video,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.study video{transition:transform 1.3s;opacity:.92}
+.study:before{content:"";position:absolute;inset:0;background:linear-gradient(#06272df5,transparent 48%,#031921ef 72%,#041a21);z-index:-1}
+.study h3{font:normal clamp(44px,4.8vw,95px)/1 B;letter-spacing:-.06em;margin:15px 0 auto}
+.study small{color:#f0d7a3}
+.study p{font-size:clamp(16px,1.24vw,23px);line-height:1.45;max-width:42ch;color:#fff}
+.study a{border-top:1px solid #fff5;padding-top:13px;margin-top:5px;font-size:15px;display:flex;justify-content:space-between}
+.study a:hover{color:#f5cc83}
+#profile .study button{font:12px P;text-transform:none;color:#fff9e7;align-self:flex-start;padding:8px 14px;border-radius:30px;background:#001e28b8;border:1px solid #fff6}
+@media(min-width:901px){.study:is(:hover,:focus-within){flex:1.65}.study:is(:hover,:focus-within) video{transform:scale(1.06)}}
+#multiverse{padding:0;background:#061821}
+#multiverse .mvbar{padding:19px 5.5vw}
+#multiverse .mvnav{padding:0 5.5vw}
+#multiverse .mvhero{padding:0 5.5vw}
+#multiverse [hidden]{display:none!important}
+#multiverse .mvbar button,#multiverse .mvbar a{min-height:32px}
+#multiverse .mvtools{gap:22px}
+#multiverse .mvtools button{font:12px P}
+.scene{height:clamp(565px,73svh,1050px);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;padding:4vw 5.5vw 2.5vw;background:#061821;overflow:hidden}
+.scene:before,.scene:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.scene:before{background:linear-gradient(90deg,#031720fd,#031720ca 28%,#03172040 66%,#0317200b),linear-gradient(0deg,#031720f5,transparent 37%)}
+.scene:after{background:radial-gradient(circle at var(--mx,73%) var(--my,45%),transparent 10%,#04182550 65%);transition:opacity .4s}
+.scene:hover:after{opacity:.35}
+.scene .label,.scTools,.filmNav{font:11px P;letter-spacing:.09em;text-transform:uppercase;color:#f9da98}
+#multiverse .scene h2{font-size:clamp(68px,7.45vw,155px);margin:2vh 0 0;text-align:left;line-height:.98}
+#multiverse .scene h2 i{display:block;font-size:1.06em;color:#a7ebd5}
+#multiverse .scene h3{font-size:clamp(24px,2vw,44px);margin:3vh 0 10px}
+#multiverse .scene p{color:#fcf9ef;min-height:0;max-width:min(40ch,41vw);margin:0;font-size:clamp(16px,1.2vw,24px)}
+.scTools,.filmNav,.sceneFoot{display:flex;align-items:center;gap:14px}
+.sceneFoot{justify-content:space-between}
+#multiverse .filmNav button{width:clamp(54px,6vw,115px);aspect-ratio:1.65;position:relative;background-size:cover;background-position:center;border:1px solid #fff6;border-radius:4px;opacity:.7}
+#multiverse .filmNav button[aria-pressed=true],#multiverse .filmNav button:hover{opacity:1;outline:2px solid #f4da9c;outline-offset:3px}
+#multiverse .scTools button,#multiverse .scTools a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid #fff6;border-radius:40px;background:#051b25bb;color:white;letter-spacing:.02em}
+#multiverse .scTools button:hover{background:#f7dfab;color:#09202a}
+#multiverse .scene video{object-position:center;transition:opacity .35s}
+#multiverse .scene.inspect video{object-fit:contain}
+.scene.inspect:before,.scene.inspect:after,.scene.inspect .story,.scene.inspect .filmNav{visibility:hidden}
+.scene.inspect .sceneFoot{margin-top:auto;justify-content:flex-end}
+.scene.inspect .scTools{opacity:.32}
+.scene.inspect:hover .scTools,.scene.inspect .scTools:focus-within{opacity:1}
+.scene:fullscreen{height:100%;width:100%}
+#multiverse .mvnav button{padding:1.1vw .5vw}
+#multiverse .mvnav button span{line-height:1.25}
+#multiverse .scrub{margin-top:19px;width:100%;height:4px;accent-color:#edcb8a;cursor:pointer}
+#multiverse .mvbar button[aria-pressed=true]{color:#98ebd1}
+#multiverse .mvbar strong{color:#fff9e5;font-weight:normal}
+#work .extra{display:flex;gap:24px;flex-wrap:wrap;margin-top:36px;color:#e9c384}
+@media(max-width:900px){
+.study{padding:26px;min-height:510px}.study video{object-position:center}
+#multiverse .mvbar{flex-wrap:wrap;gap:8px}.mvtools{width:100%;justify-content:flex-start}
+#multiverse .mvbar strong{display:none}
+#multiverse .mvnav button{padding:10px 2px}.mvnav canvas{width:40px}
+.scene{padding:26px 5vw 20px;height:auto;min-height:610px;gap:26px}
+.scene:before{background:linear-gradient(180deg,#031720e8,transparent 46%,#031720de 63%,#031720)}
+#multiverse .scene h2{font-size:clamp(44px,11vw,82px)}
+#multiverse .scene p{max-width:36ch;font-size:15px}
+#multiverse .scene h3{margin-top:145px}
+.sceneFoot{flex-direction:column;align-items:flex-start;gap:21px}
+.filmNav{gap:9px;width:100%}
+#multiverse .filmNav button{flex:1;max-width:72px;width:auto}
+.scTools{gap:7px;flex-wrap:wrap;font-size:10px}
+#multiverse .scTools button,#multiverse .scTools a{padding:0 10px}
+#multiverse .mvnav{display:grid;grid-template-columns:repeat(3,1fr)}
+#multiverse .mvnav button{flex-direction:column;text-align:center}
+#multiverse .mvtools{gap:14px}
+.scene.inspect .story,.scene.inspect .filmNav{display:none}
+.scene.inspect .scTools{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.study,.study video{transition:none}}
+.study{background:#0a2b32}
+.study:nth-child(2){background:#102d43}
+.study:nth-child(3){background:#173638}
+.study video{object-fit:contain;object-position:center;top:17%;height:47%;width:100%;inset-inline:0;mask-image:linear-gradient(transparent,#000 16%,#000 81%,transparent)}
+.study:before{background:linear-gradient(#061b23bb,transparent 35%,transparent 43%,#041b23ee 64%,#041b23)}
+.study h3{text-shadow:0 2px 24px #001a27aa}
+.study small{line-height:1.5}
+#profile .study button{min-height:38px}
+#multiverse .scene.inspect .story,#multiverse .scene.inspect .filmNav{display:none}
+#multiverse .scene.inspect .scTools{opacity:1}
+#multiverse .scene.inspect .sceneFoot{justify-content:flex-end}
+#multiverse .scene.inspect{justify-content:flex-end}
+#multiverse .scene.inspect:not(:fullscreen) video{height:calc(100% - 90px)}
+#multiverse .scene.inspect:fullscreen video{height:calc(100% - 100px)}
+#multiverse .scene.inspect{padding-bottom:15px}
+#multiverse .scene.inspect .scTools button,#multiverse .scene.inspect .scTools a{min-height:36px}
+#multiverse .scene.inspect .scrub{margin-top:10px}
+#multiverse .scene.inspect:fullscreen{min-height:0}
+@media(min-width:901px){.scene:not(.inspect) video{left:10%;width:90%}.scene:before{background:linear-gradient(90deg,#031720 10%,#031720de 28%,#03172018 69%),linear-gradient(0deg,#031720f5,transparent 38%)}}
+@media(max-width:900px){.study video{object-fit:cover;object-position:center 40%}.scene.inspect{min-height:0;height:clamp(345px,87vw,585px)}.scene.inspect:fullscreen{height:100%}}
