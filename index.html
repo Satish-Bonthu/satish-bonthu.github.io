@@ -112,12 +112,12 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 .mvnav{display:grid;grid-template-columns:repeat(3,1fr)}#multiverse .mvnav button{flex-direction:column;padding:12px 4px;text-align:center;gap:6px}.mvnav canvas{width:54px}
 }
 </style>
-<link rel="stylesheet" href="aurora.css"><section id="multiverse">
+<link rel="stylesheet" href="aurora.css?v=particle1"><section id="multiverse">
 <div class="mvbar"><span>03 / Physics Multiverse &nbsp; <strong>· &nbsp; Beyond the solver</strong></span><div class="mvtools"><button id="viewMode" aria-pressed="false">Orbit view</button><button id="mvpause">Pause</button><button aria-label="Previous world" id="prevW">←</button><button id="nextW" aria-label="Next world">→</button></div></div>
 <div class="scene">
 <video muted loop playsinline preload="none"></video>
 <div class="story" aria-live="polite"><span class="label"></span><h2></h2><h3></h3><p></p></div>
-<div><div class="sceneFoot"><div class="filmNav"></div><div class="scTools"><button id="nextFilm">Next film →</button><button id="inspect">Full frame</button><button id="expand" aria-label="Toggle fullscreen">⛶</button><a href="#playground">π room ↓</a></div></div>
+<div><div class="labCorner"><a href="particle-shower.html" target="_blank" rel="noopener"><span>⠿</span> Particle Shower · Try the lab ↗</a></div><div class="sceneFoot"><div class="filmNav"></div><div class="scTools"><button id="nextFilm">Next film →</button><button id="inspect">Full frame</button><button id="expand" aria-label="Toggle fullscreen">⛶</button><a href="#playground">π room ↓</a></div></div>
 <input aria-label="Scrub through film" type="range" class="scrub" min="0" max="1000" value="0"></div></div>
 <div class="mvhero"><div class="mvtext"><h2>Physics <i>Multiverse.</i></h2>
 <div id="worldStory"><div aria-live="polite"><span class="meta" id="worldNo"></span><h3 id="worldTitle"></h3><p id="worldCopy"></p></div>
@@ -216,7 +216,7 @@ function showClip(n){
  screen.removeAttribute('src');screen.poster='fields/'+id+'.jpg';screen.load();screen.dataset.source=mediaPath(id);screen.setAttribute('aria-label',title+' — silent study');bar.value=0;
  [...rail.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===current));sync()
 }
-function populate(){
+function populate(){q(".labCorner").hidden=idx!==0;
  rail.replaceChildren();movies[idx].forEach(([id,title],j)=>{
  let b=document.createElement('button');b.title=title;b.setAttribute('aria-label',title);b.style.backgroundImage='url(fields/'+id+'.jpg)';
  b.onclick=()=>{clearTimeout(hoverTimer);if(j!==current)showClip(j)};

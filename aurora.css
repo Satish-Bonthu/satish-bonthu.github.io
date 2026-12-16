@@ -89,3 +89,9 @@
 #multiverse .scene.inspect:fullscreen{min-height:0}
 @media(min-width:901px){.scene:not(.inspect) video{left:10%;width:90%}.scene:before{background:linear-gradient(90deg,#031720 10%,#031720de 28%,#03172018 69%),linear-gradient(0deg,#031720f5,transparent 38%)}}
 @media(max-width:900px){.study video{object-fit:cover;object-position:center 40%}.scene.inspect{min-height:0;height:clamp(345px,87vw,585px)}.scene.inspect:fullscreen{height:100%}}
+.labCorner{display:flex;justify-content:flex-end;margin:0 0 16px}
+.labCorner a{display:inline-flex;align-items:center;gap:10px;padding:11px 17px;background:#071d24e8;border:1px solid #93e5d787;border-radius:40px;color:#b3f4e7;font:13px D}
+.labCorner a span{color:#efce8d;font-size:19px;line-height:1}
+#multiverse .labCorner a:hover{color:#06232b;background:#97e6d2}
+.scene.inspect .labCorner{display:none}
+@media(max-width:900px){.labCorner{justify-content:flex-start}}
