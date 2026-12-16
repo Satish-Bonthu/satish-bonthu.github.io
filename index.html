@@ -101,6 +101,20 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 @media(max-width:900px){.panels{flex-direction:column}.panel{padding:28px}.panel canvas{height:235px}.panel h3{font-size:48px}.thesis{padding:56px 0 36px}.thesis h2{font-size:8vw}.thesis canvas{position:relative;mask-image:none;display:block;width:110%;height:220px;right:5%}.thesis p{margin:0}.panel p{max-width:none}#profile .bar,#profile small{font-size:10px}.bar span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.panel{transition:none}}
 </style>
+<style>
+#profile .miniLab{background:radial-gradient(ellipse at 35% 40%,#144248,transparent 55%),linear-gradient(#09282e,#041b23);flex:1}
+#profile .miniLab:before{display:none}
+.miniLab .modeDemo{margin:auto 0;padding:16px 0 0}
+.modeDemo canvas{width:112%;margin:0 -6%;height:auto;display:block}
+.modeDemo label,.modeRead{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#d2e6df;font:clamp(11px,1vw,17px) D}
+.modeRead output{font:clamp(19px,1.7vw,38px) B;color:#ffe0a2;letter-spacing:-.04em;white-space:nowrap}
+.modeDemo label span{color:#ffe0a2;font:14px P}
+.modeDemo input{display:block;width:100%;height:36px;background:transparent;margin:0;cursor:ew-resize;appearance:none;accent-color:#f6d493}
+.modeDemo input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,#efcb85 var(--fill,40%),#618083 var(--fill,40%));border-radius:4px}
+.modeDemo input::-webkit-slider-thumb{appearance:none;width:17px;height:17px;background:#ffdfa2;border:3px solid #123439;outline:1px solid #e4c58a;border-radius:50%;margin-top:-7px}
+.modeDemo input:focus-visible{outline:2px solid #90e9db;outline-offset:-2px}
+@media(max-width:900px){.miniLab .modeDemo{width:100%;max-width:465px;align-self:center}.modeDemo label,.modeRead{font-size:15px}}
+</style>
 <section id="profile">
 <div class="bar"><span>01 &nbsp; / &nbsp; Behind the Physics</span><button id="playFields">Pause motion Ⅱ</button></div>
 <style>
@@ -154,7 +168,16 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 <blockquote>I am fascinated by what physics can explain, what computation can reveal, and what imagination can create.</blockquote>
 </div></div>
 <div class="bar"><span>02 &nbsp; / &nbsp; Three dimensions of my work</span><span>Explore the fields ↓</span></div>
-<div class="panels"><article class="study"><video playsinline loop muted preload="none" poster="fields/29.jpg" data-src="ventilation-sb.mp4"></video><small>01 / Computational engineering</small><h3>Model</h3><button aria-label="Play Model footage">▷ Play study</button><p>Can wind ventilate a building? Could a propeller retrofit reduce fuel use? I use CFD to investigate both questions.</p><a href="iceland-cfd/index.html#ventilation">Wind-driven ventilation<span>↗</span></a><a href="iceland-cfd/index.html#engineering">Marine propulsion<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/23.jpg" data-src="fields/23.mp4"></video><small>02 / Scientific research</small><h3>Solve</h3><button aria-label="Play Solve footage">▷ Play study</button><p>I study how to reduce the cost of simulating sound in rooms while keeping the model stable as waves reflect and decay.</p><a href="https://doi.org/10.1002/nme.70295">Structure-preserving models<span>↗</span></a><a href="research/index.html">Explore my research<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/30.jpg" data-src="interactive-labs/media/room-resonance-walkthrough-sb.mp4"></video><small>03 / Technology innovation</small><h3>Innovate</h3><button aria-label="Play Innovate footage">▷ Play study</button><p>I build tools at Precious Labs so you can change a room’s dimensions and see how its resonances shift.</p><a href="https://labs.preciouscompute.com/room-resonance/">Room Resonance Lab<span>↗</span></a><a href="interactive-labs/">Discover Precious Labs<span>↗</span></a></article></div></section>
+<div class="panels"><article class="study"><video playsinline loop muted preload="none" poster="fields/29.jpg" data-src="ventilation-sb.mp4"></video><small>01 / Computational engineering</small><h3>Model</h3><button aria-label="Play Model footage">▷ Play study</button><p>Can wind ventilate a building? Could a propeller retrofit reduce fuel use? I use CFD to investigate both questions.</p><a href="iceland-cfd/index.html#ventilation">Wind-driven ventilation<span>↗</span></a><a href="iceland-cfd/index.html#engineering">Marine propulsion<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/23.jpg" data-src="fields/23.mp4"></video><small>02 / Scientific research</small><h3>Solve</h3><button aria-label="Play Solve footage">▷ Play study</button><p>I study how to reduce the cost of simulating sound in rooms while keeping the model stable as waves reflect and decay.</p><a href="https://doi.org/10.1002/nme.70295">Structure-preserving models<span>↗</span></a><a href="research/index.html">Explore my research<span>↗</span></a></article><article class="study miniLab">
+<small>03 / Technology innovation</small><h3>Innovate</h3>
+<div class="modeDemo">
+<div class="modeRead"><span>Lengthwise resonance</span><output for="roomLength">34.3 Hz</output></div>
+<canvas width="1000" height="500" role="img" aria-label="First axial pressure mode in a rigid room. Teal and amber mark opposite pressure signs. The dotted plane halfway along the room marks zero pressure."></canvas>
+<label for="roomLength">Room length · Drag <span id="lengthVal">5.0 m</span></label>
+<input id="roomLength" type="range" min="3" max="8" step=".1" value="5" aria-label="Room length in metres">
+</div>
+<p>I build interactive tools at Precious Labs. Stretch this room and watch its first lengthwise resonance drop.</p>
+<a href="https://labs.preciouscompute.com/room-resonance/">Room Resonance Lab<span>↗</span></a><a href="interactive-labs/">Discover Precious Labs<span>↗</span></a></article></div></section>
 <style>
 #playground{background:radial-gradient(ellipse at 72% 23%,#12464b,transparent 45%),#081c23;padding:5vw 6vw;color:#f6f1de}
 #playground .strip,#playground .caption,#playground .entry{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -451,7 +474,7 @@ function animate(t){if(paused)return;if(scrollY<H&&t-last>33){phase+=Math.min(.0
 function motion(){cancelAnimationFrame(frame);$('.motion').textContent=paused?'▷  Play flow':'Ⅱ  Pause flow';if(!paused)frame=requestAnimationFrame(animate)}
 $('.motion').onclick=()=>{paused=!paused;motion()};new ResizeObserver(resize).observe($('.hero'));motion();
 variant=2;resize();
-const fields=all('#profile canvas'),visible=new Set(),{sin,cos,exp,sqrt}=Math;
+const fields=all('#profile canvas:not(.modeDemo canvas)'),visible=new Set(),{sin,cos,exp,sqrt}=Math;
 function renderField(el,i,t){
  const w=el.clientWidth,h=el.clientHeight,d=Math.min(2,devicePixelRatio),c=el.getContext('2d');
  if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
@@ -491,7 +514,47 @@ requestAnimationFrame(tick);
 refresh();$('#playFields').onclick=()=>$('.motion').click();$('.motion').addEventListener('click',refresh);
 if(!reduce){addEventListener('scroll',()=>{let f=Math.min(1,scrollY/innerHeight);wheel.style.scale=1-f*.26;canvas.style.scale=1+f*.5},{passive:true})}
 </script><script>
-for(const el of document.querySelectorAll('.study')){
+{
+ const lab=document.querySelector('.modeDemo'), slider=lab.querySelector('input'), c=lab.querySelector('canvas').getContext('2d');
+ // Rigid rectangular room, (1,0,0) mode. Display one pressure extremum.
+ function drawRoom(){
+  const L=Number(slider.value),a=74*L;
+  lab.querySelector('output').textContent=(343/(2*L)).toFixed(1)+' Hz';
+  lab.querySelector('#lengthVal').textContent=L.toFixed(1)+' m';
+  slider.setAttribute('aria-valuetext',L.toFixed(1)+' metres');
+  slider.style.setProperty('--fill',(L-3)*20+'%');
+  const pt=(x,y,z)=>[500+(x-.5)*a+(y-.5)*195,245+(x-.5)*a*.22-(y-.5)*121-(z-.5)*208];
+  function line(points,color,width=1,fill){
+   c.beginPath();for(const p of points)c.lineTo(...pt(...p));
+   if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+   c.strokeStyle=color;c.lineWidth=width;c.stroke();
+  }
+  const wall=x=>[[x,0,0],[x,1,0],[x,1,1],[x,0,1]];
+  c.clearRect(0,0,1000,500);
+  for(let i=0;i<=16;i++)line([[i/16,0,0],[i/16,1,0],[i/16,1,1]],'#b7dfdb42');
+  for(let i=0;i<=10;i++)line([[0,i/10,0],[1,i/10,0]],'#b7dfdb42');
+  for(let side of [0,1]){
+   let col=side?'255,175,67':'31,247,218';
+   let [X,Y]=pt(side,.5,.5),g=c.createRadialGradient(X,Y,0,X,Y,222);
+   g.addColorStop(0,'rgba('+col+',.43)');g.addColorStop(1,'rgba('+col+',0)');
+   c.fillStyle=g;c.fillRect(0,0,1000,500);
+   line(wall(side),'rgba('+col+',.88)',2,'rgba('+col+',.15)');
+  }
+  const N=Math.round(a/10);
+  for(let i=0;i<=N;i++){
+   const x=i/N,p=Math.cos(Math.PI*x),m=Math.abs(p);
+   c.fillStyle=p>0?'#66ffea':'#ffce7b';c.globalAlpha=.045+.8*m*m;
+   for(let j=0;j<=16;j++)for(let k=0;k<=16;k++){
+    let [u,v]=pt(x,j/16,k/16);c.beginPath();c.arc(u,v,.8+1.45*m,0,7);c.fill();
+   }
+  }
+  c.globalAlpha=1;
+  for(let y of [0,1])for(let z of [0,1])line([[0,y,z],[1,y,z]],'#edfaffaa',1.8);
+  c.setLineDash([6,5]);line(wall(.5),'#ffffea',2,'#efffff15');c.setLineDash([]);
+ }
+ slider.addEventListener('input',drawRoom);drawRoom();
+}
+for(const el of document.querySelectorAll('.study:not(.miniLab)')){
  const v=el.querySelector('video'),btn=el.querySelector('button');
  function play(){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}
  function state(){btn.textContent=v.paused?'▷ Play study':'Ⅱ Pause';btn.setAttribute('aria-label',btn.textContent+' '+el.querySelector('h3').textContent)}
