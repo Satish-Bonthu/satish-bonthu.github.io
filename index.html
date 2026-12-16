@@ -168,7 +168,7 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 <blockquote>I am fascinated by what physics can explain, what computation can reveal, and what imagination can create.</blockquote>
 </div></div>
 <div class="bar"><span>02 &nbsp; / &nbsp; Three dimensions of my work</span><span>Explore the fields ↓</span></div>
-<div class="panels"><article class="study"><video playsinline loop muted preload="none" poster="fields/29.jpg" data-src="ventilation-sb.mp4"></video><small>01 / Computational engineering</small><h3>Model</h3><button aria-label="Play Model footage">▷ Play study</button><p>Can wind ventilate a building? Could a propeller retrofit reduce fuel use? I use CFD to investigate both questions.</p><a href="iceland-cfd/index.html#ventilation">Wind-driven ventilation<span>↗</span></a><a href="iceland-cfd/index.html#engineering">Marine propulsion<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/23.jpg" data-src="fields/23.mp4"></video><small>02 / Scientific research</small><h3>Solve</h3><button aria-label="Play Solve footage">▷ Play study</button><p>I study how to reduce the cost of simulating sound in rooms while keeping the model stable as waves reflect and decay.</p><a href="https://doi.org/10.1002/nme.70295">Structure-preserving models<span>↗</span></a><a href="research/index.html">Explore my research<span>↗</span></a></article><article class="study miniLab">
+<div class="panels"><article class="study"><video playsinline loop muted preload="none" poster="fields/29.jpg" data-src="ventilation-sb.mp4"></video><small>01 / Computational engineering</small><h3>Model</h3><button aria-label="Play Model footage">▷ Play study</button><p>Can wind ventilate a building? Could a propeller retrofit reduce fuel use? I use CFD to investigate both questions.</p><a href="iceland-cfd/index.html#ventilation">Wind-driven ventilation<span>↗</span></a><a href="iceland-cfd/index.html#engineering">Marine propulsion<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/rom.jpg" data-src="fields/rom.mp4" aria-label="Full and reduced pressure fields above, reduced models before and after stabilization below"></video><small>02 / Scientific research</small><h3>Solve</h3><button aria-label="Play Solve footage">▷ Play study</button><p>I study how to reduce the cost of simulating sound in rooms while keeping the model stable as waves reflect and decay.</p><a href="https://doi.org/10.1002/nme.70295">Structure-preserving models<span>↗</span></a><a href="https://acute.hi.is/projects/reduced-order-modeling-rom-of-room-acoustic-simulations/">Explore the ROM benchmark<span>↗</span></a></article><article class="study miniLab">
 <small>03 / Technology innovation</small><h3>Innovate</h3>
 <div class="modeDemo">
 <div class="modeRead"><span>Lengthwise resonance</span><output for="roomLength">34.3 Hz</output></div>
@@ -256,6 +256,16 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 #multiverse .scene:has(.uncropped):not(.inspect) h2{font-size:clamp(40px,10vw,68px);margin-top:8px}
 #multiverse .scene:has(.uncropped):not(.inspect) :is(h3,p){max-width:100%;margin-top:12px}
 }
+#profile .study:nth-child(2) video{mask-image:none;opacity:1;transform:none;position:relative;inset:auto;order:0;height:clamp(166px,15vw,330px);z-index:0;pointer-events:none;margin:12px auto}
+#profile .study:nth-child(2)>:is(small,h3){order:-1}#profile .study:nth-child(2)>:not(video){position:relative;z-index:1}
+#multiverse .mvnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#multiverse .mvnav button{border-bottom:1px solid #ffffff20;gap:1vw}
+#multiverse .filmNav{min-width:0;overflow-x:auto;scrollbar-width:thin;padding:6px;gap:10px;scrollbar-color:#83b9ab #16343a}
+#multiverse .filmNav button{flex:0 0 clamp(56px,5.6vw,100px)}
+#multiverse .scTools{flex-shrink:0}
+#multiverse .scene[data-long] h2{font-size:min(5.3vw,98px)}
+#multiverse .scene[data-long] h2 i{white-space:normal}
+@media(max-width:900px){#multiverse .mvnav button{font-size:clamp(11px,3vw,15px)}#multiverse .scene[data-long] h2{font-size:clamp(34px,9vw,58px)}#multiverse .scene .story{min-width:0}#multiverse .sceneFoot{min-width:0}#multiverse .filmNav button{flex-basis:64px}}
 </style><section id="multiverse">
 <div class="mvbar"><span>03 / Physics Multiverse &nbsp; <strong>· &nbsp; Beyond the solver</strong></span><div class="mvtools"><button id="viewMode" aria-pressed="false">Orbit view</button><button id="mvpause">Pause</button><button aria-label="Previous world" id="prevW">←</button><button id="nextW" aria-label="Next world">→</button></div></div>
 <div class="scene">
@@ -268,24 +278,19 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 <div class="mvlinks"><a id="worldSource" target="_blank" rel="noopener" class="primary"></a><a href="#playground">Try the π room ↓</a></div></div></div>
 <div class="mvart"><canvas id="cosmos" tabindex="0" aria-label="Interactive mathematical illustration. Drag or use arrow keys to rotate."></canvas>
 <label class="readout"><span id="param"></span><input type="range" min="0" max="100" id="shapeW" aria-labelledby="param"><span>Drag to orbit</span></label></div></div>
-<div class="mvnav" aria-label="Explore six worlds"></div>
+<div class="mvnav" aria-label="Explore nine worlds"></div>
 </section>
 <script>
 (()=>{
 const root=document.querySelector('#multiverse'),q=x=>root.querySelector(x),cv=q('#cosmos'),range=q('#shapeW'),tau=2*Math.PI,{cos,sin,sqrt}=Math;
-const worlds=[
-['Fluid Fantasies',166,'A sphere inside a sphere','I spun the inner sphere at 180 rpm and held the outer one still. In the narrow gap, the fluid organised itself into rings. Here’s my artistic take on that flow.','6828407360772562944','See the CFD','Twist'],
-['Acoustic Adventures',201,'Can an echo reveal a wall?','A click travels out. A reflection comes back. In my echolocation animation, that tiny delay tells a listener something about the space ahead.','7468451407830966272','See the echo','Wave spacing'],
-['Mathematical Mischief',40,'A tunnel through 2,000 years','I turned Iceland’s eclipse dates into a tunnel. Each turn marked an interval between eclipses. The longer the wait, the wider the passage.','7493298496691671040','Travel through time','Curvature'],
-['Everyday Physics',24,'My coffee break became a lab','While filling a cup, I noticed tiny droplets tracing the rising air. The plume came in bursts. I reached for my camera.','7378352219039035392','See the plume','Swirl'],
-['Physics & Philosophy',272,'What do you see in a mode?','I was checking a thin acoustic domain against a 2D model when I started seeing familiar shapes in the pressure patterns. What does your mind make of them?','7246259933007036416','Explore the modes','Pattern'],
-['Simulation Friday',345,'A Valentine in contours','Some people send flowers. I made a heart out of a simulation. This is where I give myself permission to follow a ridiculous idea and see where the physics takes it.','6898616505383178240','See the Valentine','Pulse']];
+const pad=n=>String(n).padStart(2,'0');
+const worlds=[["Fluid Fantasies", 166, "A sphere inside a sphere", "I spun the inner sphere at 180 rpm and held the outer one still. In the narrow gap, the fluid organised itself into rings. Here’s my artistic take on that flow.", "6828407360772562944", "See the CFD", "Twist"], ["Acoustic Adventures", 201, "Can an echo reveal a wall?", "A click travels out. A reflection comes back. In my echolocation animation, that tiny delay tells a listener something about the space ahead.", "7468451407830966272", "See the echo", "Wave spacing"], ["Mathematical Mischief", 40, "A tunnel through 2,000 years", "I turned Iceland’s eclipse dates into a tunnel. Each turn marked an interval between eclipses. The longer the wait, the wider the passage.", "7493298496691671040", "Travel through time", "Curvature"], ["Everyday Physics", 32, "A crown that lasts a moment", "When water strikes water, a rim rises, stretches and breaks into droplets.", "6644304888748740608", "See the splash", "Rim height"], ["Physics & Philosophy", 272, "What do we overlook?", "A small change in the way we use water can be difficult to see until we watch it in motion.", "6911980541273653248", "Water in motion", "Pattern"], ["Games & Sport", 345, "From the crease", "Follow a cricket delivery, then switch to a football free kick to compare the trajectories.", "6718908741917523968", "Watch the delivery", "Spin"], ["Flow Visualization", 24, "My coffee break became a lab", "While filling a cup, I noticed tiny droplets tracing the rising air. The plume came in bursts. I reached for my camera.", "7378352219039035392", "See the plume", "Swirl"], ["Wind & Landmarks", 184, "Wind around a Church", "How does the stepped silhouette of Hallgrímskirkja Church redirect the air above Reykjavík?", "6880236441394278400", "See the airflow", "Height"], ["Particles & Droplets", 48, "A shower of particles", "Each drop follows its own path. Drag to rotate this illustration, or open the lab to experiment.", "particle-shower.html", "Try the lab", "Spread"]];
 let idx=0,angle=0,tilt=0,t=0,last=0,active=false,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,knob=.5;
 function art(canvas,id,mini=false){
 let c=canvas.getContext('2d'),d=mini?2:Math.min(1.6,devicePixelRatio),W=Math.round(canvas.clientWidth*d),H=Math.round(canvas.clientHeight*d);
 if(!W||!H)return;if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
 c.clearRect(0,0,W,H);c.save();c.translate(W/2,H/2);let sc=Math.min(W,H)/(mini?2.98:3.55);c.scale(sc,sc);
-let hue=worlds[id][1],time=mini?0:t,k=mini?.5:knob,yaw=mini?0:angle+time*.13,pitch=(mini?0:tilt)+[.52,-.56,.3,0,-.56,.14][id],cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+let hue=worlds[id][1],time=mini?0:t,k=mini?.5:knob,yaw=mini?0:angle+time*.13,pitch=(mini?0:tilt)+[.52,-.56,.3,0,-.56,.14,.24,-.32,.06][id],cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
 if(!mini){
 let seed=121;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 for(let i=0;i<470;i++){c.fillStyle='rgba(190,223,219,'+rand()*.49+')';let r=.002+rand()*.007;c.fillRect(rand()*4.3-2.15,rand()*3.6-1.8,r,r)}
@@ -307,8 +312,12 @@ let a=u+.65*sin(b+time*.3),f=b+3*u+2*(k-.5)*sin(4*u)+.7*sin(3*u+time),R=.86+.16*
 x=(R+r*cos(f))*cos(a);z=(R+r*cos(f))*sin(a);y=r*sin(f)+.29*sin(2*a+time*.6)
 }else if(id===1){r=1.32*sqrt(v);x=r*cos(u);z=r*sin(u);y=.38*cos((8+17*k)*r-time*3)*(.5+.5*cos(2*u))+.15*sin(3*u)*r}
 else if(id===2){r=.14+v*1.13;x=r*cos(u+b)+.24*sin(6*v+time)*k;y=r*sin(u+b)+.27*cos(7*v+time)*k;z=1.8*(v-.5)+.08*cos(7*u+b)}
-else if(id===3){let a=u+5*v+time,y0=2.35*(v-.5);r=(.12+.56*v)*(.8+.24*cos(3*a+9*v));x=r*cos(a)+.38*sin(7*v-time)*k;y=y0+.19*sin(2*a+9*v-time);z=r*sin(a)+.33*cos(7*v-time)*k}
+else if(id===6){let a=u+5*v+time,y0=2.35*(v-.5);r=(.12+.56*v)*(.8+.24*cos(3*a+9*v));x=r*cos(a)+.38*sin(7*v-time)*k;y=y0+.19*sin(2*a+9*v-time);z=r*sin(a)+.33*cos(7*v-time)*k}
 else if(id===4){x=(i/cols-.5)*2.15;z=(v-.5)*2.15;y=.49*cos((2+5*k)*x+time*.5)*cos((3+6*k)*z)+.1*sin(4*x+time)}
+else if(id===3){r=.5+.75*v;x=r*cos(u);z=r*sin(u);y=(v-.5)*.8+v**4*(.6+k*.6)*(.45+.45*cos(11*u+time))}
+else if(id===5){r=1.18*sin(v*3.14159);x=r*cos(u+k*b);z=r*sin(u+k*b);y=1.18*cos(v*3.14159)}
+else if(id===7){r=(.19+.69*(1-v))*(1+.22*cos(3*u));x=r*cos(u);z=r*sin(u);y=(v-.5)*(2+k)}
+else if(id===8){r=(.1+v*(k+.4))*(1+.1*sin(4*u+time));x=r*cos(u);z=r*sin(u);y=1.1-2.2*v+.08*sin(12*u+time)}
 else {r=(.91+.09*sin(time*3)*k)*(.35+.65*sin(b/2));x=r*1.22*sin(u)**3;y=-r*(13*cos(u)-5*cos(2*u)-2*cos(3*u)-cos(4*u)+2)/14;z=.49*cos(b/2)}
 let X=x*cy+z*sy,Z=z*cy-x*sy,Y=y*cp-Z*sp,D=y*sp+Z*cp,F=4.9/(5-D);X*=F;Y*=F;
 if(i&&((i-1)%12===0)){c.globalAlpha=Math.min(.92,(mini?.75:accent?.56:.32)*Math.max(.18,1+.62*D));c.beginPath();c.moveTo(px,py)}if(i){c.lineTo(X,Y);if(i%12===0||i===cols)c.stroke()}
@@ -318,10 +327,10 @@ px=X;py=Y
 c.restore()
 }
 function paintWorld(){art(cv,idx)}
-function select(i){clearTimeout(hoverTimer);idx=(i+6)%6;inspect(false);populate();angle=tilt=t=0;range.value=50;knob=.5;
+function select(i){clearTimeout(hoverTimer);idx=(i+worlds.length)%worlds.length;inspect(false);populate();angle=tilt=t=0;range.value=50;knob=.5;
 let [name,h,title,copy,link,cta,param]=worlds[idx];root.style.setProperty('--h',h);
-q('#worldNo').textContent='0'+(idx+1)+' / 06   ·   '+name;q('#worldTitle').textContent=title;q('#worldCopy').textContent=copy;q('#param').textContent=param;
-q('#worldSource').href='https://www.linkedin.com/feed/update/urn:li:activity:'+link+'/';q('#worldSource').textContent=cta+' ↗';
+q('#worldNo').textContent='0'+(idx+1)+' / '+pad(worlds.length)+'   ·   '+name;q('#worldTitle').textContent=title;q('#worldCopy').textContent=copy;q('#param').textContent=param;
+q('#worldSource').href=link==='particle-shower.html'?link:'https://www.linkedin.com/feed/update/urn:li:activity:'+link+'/';q('#worldSource').textContent=cta+' ↗';
 root.querySelectorAll('.mvnav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===idx));paintWorld()}
 worlds.forEach(([name],i)=>{let b=document.createElement('button');b.innerHTML='<canvas width="120" height="120" aria-hidden="true"></canvas><span>'+name.replace(' ','<br>')+'</span>';b.onclick=()=>select(i);q('.mvnav').append(b)});
 function redraw(){root.querySelectorAll('.mvnav canvas').forEach((c,i)=>art(c,i,true));paintWorld()}
@@ -337,11 +346,6 @@ function frame(now){if(mode&&active&&!stop&&!drag&&now-last>40){t+=Math.min(.08,
 const movies=[
  [
   [
-   13,
-   "Wind around a tower",
-   "Trace the streamlines over the roof and into the recirculating flow behind the tower."
-  ],
-  [
    26,
    "A sphere inside a sphere",
    "The inner sphere turns at 180 rpm. Watch the bands that form in the thin gap between the spheres."
@@ -352,22 +356,32 @@ const movies=[
    "Follow the oil as the rotating gear carries it out of the bath."
   ],
   [
-   31,
-   "Hallgrímskirkja Church",
-   "How does the silhouette of a Reykjavík landmark shape the wind around it?"
-  ],
-  [
    32,
    "Hydraulic ram",
    "A closer look at the flow inside a hydraulic ram."
-  ],
-  [
-   164,
-   "A crown of water",
-   "Watch a rim rise from the surface. Where does the smooth sheet begin to break into droplets?"
   ]
  ],
  [
+  [
+   23,
+   "Across the auditorium",
+   "Follow a pressure pulse as it reaches the seating tiers and reflects from the auditorium walls."
+  ],
+  [
+   201,
+   "Coffin box modes",
+   "At around 600 Hz, where do the largest pressure variations appear inside this tapered cavity?"
+  ],
+  [
+   15,
+   "Acoustics of a heart",
+   "Follow the pressure lobes as the acoustic mode changes inside a heart-shaped cavity."
+  ],
+  [
+   116,
+   "Modes in a 2D rectangle",
+   "Watch the nodal lines divide the rectangular domain as the acoustic mode changes."
+  ],
   [
    104,
    "Seeing a wall with sound",
@@ -423,9 +437,9 @@ const movies=[
  ],
  [
   [
-   107,
-   "A coffee break becomes a lab",
-   "Tiny droplets reveal rising air over my cup. Look for the short bursts of motion above the rim."
+   164,
+   "A crown of water",
+   "Watch a rim rise from the surface. Where does the smooth sheet begin to break into droplets?"
   ],
   [
    9,
@@ -433,27 +447,17 @@ const movies=[
    "Compare the rhythm of the moving interface with the time history on the right."
   ],
   [
-   2,
-   "Time in grains",
-   "A simple hourglass becomes a particle flow experiment. Follow the grains through the neck."
-  ],
-  [
-   4,
-   "Suction and lemons",
-   "Which particles lift off the surface and which ones stay behind?"
-  ],
-  [
    28,
    "A disc under load",
    "Watch how a hyperelastic lumbar disc deforms under load."
+  ],
+  [
+   1,
+   "Love in a bubble",
+   "A single bubble takes the lead in a small multiphase experiment."
   ]
  ],
  [
-  [
-   116,
-   "What do you see in a mode?",
-   "While comparing acoustic models I began seeing familiar shapes in the contours. How much of the picture do we supply ourselves?"
-  ],
   [
    21,
    "A flag in the flow",
@@ -472,11 +476,6 @@ const movies=[
  ],
  [
   [
-   15,
-   "Vibrant Love",
-   "My idea of a Valentine involves a heart-shaped domain and a pressure field."
-  ],
-  [
    7,
    "From the crease",
    "Follow a cricket delivery down the pitch through a computational model."
@@ -485,16 +484,47 @@ const movies=[
    3,
    "A free kick in flight",
    "A football, a wall and a question about how much a ball can bend in flight."
+  ]
+ ],
+ [
+  [
+   107,
+   "A coffee break becomes a lab",
+   "Tiny droplets reveal rising air over my cup. Look for the short bursts of motion above the rim."
   ],
   [
    127,
    "A skull in the wind",
    "Follow the streamlines around the eye sockets. A macabre twist on a familiar flow visualisation."
+  ]
+ ],
+ [
+  [
+   13,
+   "Wind around Burj Khalifa",
+   "Trace the air as it passes the tower and curls into its wake."
   ],
   [
-   1,
-   "Love in a bubble",
-   "A single bubble takes the lead in a small multiphase experiment."
+   31,
+   "Hallgrímskirkja Church",
+   "How does the silhouette of a Reykjavík landmark shape the wind around it?"
+  ]
+ ],
+ [
+  [
+   8,
+   "A shower of particles",
+   "Follow the droplets past the figures, then try the interactive particle shower below."
+  ],
+  [
+   2,
+   "Time in grains",
+   "A simple hourglass becomes a particle flow experiment. Follow the grains through the neck."
+  ],
+  [
+   4,
+   "Suction and lemons",
+   "Which particles lift off the surface and which ones stay behind?"
   ]
  ]
 ];
@@ -510,14 +540,14 @@ function sync(){
 function showClip(n){
  const clips=movies[idx];current=(n+clips.length)%clips.length;
  const [id,title,body]=clips[current];
- q('.scene .label').textContent='World 0'+(idx+1)+' / 06   ·   Film 0'+(current+1)+' / 0'+clips.length;
- q('.scene h2').innerHTML=worlds[idx][0].replace(' ','<i>')+'</i>';
+ q('.scene .label').textContent='World 0'+(idx+1)+' / '+pad(worlds.length)+'   ·   Film '+pad(current+1)+' / '+pad(clips.length);
+ scene.toggleAttribute('data-long',idx>=6||idx===5);q('.scene h2').innerHTML=worlds[idx][0].replace(' ','<i>')+'</i>';
  q('.scene h3').textContent=title;q('.scene p').textContent=body;
- screen.classList.toggle('uncropped',id>100);
+ screen.classList.toggle('uncropped',id>100||[23,15,8].includes(id));
  screen.removeAttribute('src');screen.poster='fields/'+id+'.jpg';screen.load();screen.dataset.source=mediaPath(id);screen.setAttribute('aria-label',title+' — silent study');bar.value=0;
- [...rail.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===current));sync()
+ [...rail.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===current));let tile=rail.children[current];if(tile&&(tile.offsetLeft-rail.offsetLeft<rail.scrollLeft||tile.offsetLeft-rail.offsetLeft+tile.offsetWidth>rail.scrollLeft+rail.clientWidth))rail.scrollLeft=tile.offsetLeft-rail.offsetLeft-8;sync()
 }
-function populate(){q(".labCorner").hidden=idx!==0;
+function populate(){q(".labCorner").hidden=idx!==8;
  rail.replaceChildren();movies[idx].forEach(([id,title],j)=>{
  let b=document.createElement('button');b.title=title;b.setAttribute('aria-label',title);b.style.backgroundImage='url(fields/'+id+'.jpg)';
  b.onclick=()=>{clearTimeout(hoverTimer);if(j!==current)showClip(j)};
