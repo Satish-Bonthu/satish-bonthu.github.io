@@ -243,7 +243,20 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 .mvnav{display:grid;grid-template-columns:repeat(3,1fr)}#multiverse .mvnav button{flex-direction:column;padding:12px 4px;text-align:center;gap:6px}.mvnav canvas{width:54px}
 }
 </style>
-<link rel="stylesheet" href="aurora.css?v=particle1"><section id="multiverse">
+<link rel="stylesheet" href="aurora.css?v=particle1"><style>
+#multiverse .scene:not(.inspect) video.uncropped{object-fit:contain;object-position:center;width:61%;left:39%;height:80%;top:6%}
+#multiverse .scene:has(.uncropped):not(.inspect):before{background:linear-gradient(90deg,#041821 15%,#04182199 39%,transparent 57%)}
+#multiverse .filmNav button{min-width:0}
+#multiverse .scene:has(.uncropped):not(.inspect) h2{font-size:min(6vw,112px)}
+#multiverse .scene:has(.uncropped):not(.inspect) :is(h3,p){max-width:32vw}
+@media(max-width:900px){
+#multiverse .scene:not(.inspect) video.uncropped{width:100%;left:0;height:244px;top:0}
+#multiverse .scene:has(.uncropped):not(.inspect):before{background:linear-gradient(transparent 222px,#041821 246px)}
+#multiverse .scene:has(.uncropped):not(.inspect) .story{padding-top:232px}
+#multiverse .scene:has(.uncropped):not(.inspect) h2{font-size:clamp(40px,10vw,68px);margin-top:8px}
+#multiverse .scene:has(.uncropped):not(.inspect) :is(h3,p){max-width:100%;margin-top:12px}
+}
+</style><section id="multiverse">
 <div class="mvbar"><span>03 / Physics Multiverse &nbsp; <strong>· &nbsp; Beyond the solver</strong></span><div class="mvtools"><button id="viewMode" aria-pressed="false">Orbit view</button><button id="mvpause">Pause</button><button aria-label="Previous world" id="prevW">←</button><button id="nextW" aria-label="Next world">→</button></div></div>
 <div class="scene">
 <video muted loop playsinline preload="none"></video>
@@ -322,12 +335,168 @@ cv.onlostpointercapture=()=>drag=null;cv.onkeydown=e=>{if(e.key.startsWith('Arro
 new IntersectionObserver(([e])=>active=e.isIntersecting).observe(cv);
 function frame(now){if(mode&&active&&!stop&&!drag&&now-last>40){t+=Math.min(.08,(now-last)/1000);last=now;paintWorld()}requestAnimationFrame(frame)}
 const movies=[
-[[13,'Wind around a tower','Trace the streamlines over the roof and into the recirculating flow behind the tower.'],[26,'A sphere inside a sphere','The inner sphere turns at 180 rpm. Watch the bands that form in the thin gap between the spheres.'],[27,'Inside a gearbox','Follow the oil as the rotating gear carries it out of the bath.'],[31,'Hallgrímskirkja Church','How does the silhouette of a Reykjavík landmark shape the wind around it?'],[32,'Hydraulic ram','A closer look at the flow inside a hydraulic ram.']],
-[[23,'Around the corner','Follow a pressure pulse as it encounters a sloping wall. Each reflection changes the field ahead.'],[30,'A room in resonance','Inside Precious Labs, I change the room dimensions to explore the pressure patterns of individual modes.'],[15,'A heart in resonance','A change of boundary turns an acoustic field into a Valentine.']],
-[[22,'A square full of symmetries','Follow the diagonals. How many new shapes can you see as the pattern evolves?'],[18,'108 serrations','Look closely at the structures forming around the rim of a serrated disc.'],[10,'From field to fractal','Repeated reflections turn a numerical field into a kaleidoscope.'],[25,'A mesh in motion','Watch a moving grid pass through its surroundings in this overset mesh study.']],
-[[9,'Storm in a teacup','Compare the rhythm of the moving interface with the time history on the right.'],[2,'Time in grains','A simple hourglass becomes a particle flow experiment. Follow the grains through the neck.'],[4,'Suction and lemons','Which particles lift off the surface and which ones stay behind?'],[29,'Ventilation by wind','I used CFD to explore how a wind-driven ventilator draws air out of a building.'],[28,'A disc under load','Watch how a hyperelastic lumbar disc deforms under load.']],
-[[21,'Symbols in the flow','A crescent and stars interrupt a flowing field. How much of a pattern comes from its boundary?'],[6,'What the eye misses','A moving front gives a shape to a process that would otherwise be hard to see.'],[19,'A question of scale','Start with the whole wake. Then change the viewpoint and look closely at the moving grid.'],[14,'Inside the moving grid','The same engineering problem looks different up close. Follow the flow around each rotor.']],
-[[11,'Flight in colour','A rotor simulation makes the air around a drone visible.'],[16,'Pressure on the airframe','Switch from the surrounding flow to the pressure acting on the structure.'],[7,'From the crease','Follow a cricket delivery down the pitch through a computational model.'],[3,'A free kick in flight','A football, a wall and a question about how much a ball can bend in flight.'],[1,'Love in a bubble','A single bubble takes the lead in a small multiphase experiment.'],[15,'Vibrant Love','My idea of a Valentine involves a heart-shaped domain and a pressure field.']]
+ [
+  [
+   13,
+   "Wind around a tower",
+   "Trace the streamlines over the roof and into the recirculating flow behind the tower."
+  ],
+  [
+   26,
+   "A sphere inside a sphere",
+   "The inner sphere turns at 180 rpm. Watch the bands that form in the thin gap between the spheres."
+  ],
+  [
+   27,
+   "Inside a gearbox",
+   "Follow the oil as the rotating gear carries it out of the bath."
+  ],
+  [
+   31,
+   "Hallgrímskirkja Church",
+   "How does the silhouette of a Reykjavík landmark shape the wind around it?"
+  ],
+  [
+   32,
+   "Hydraulic ram",
+   "A closer look at the flow inside a hydraulic ram."
+  ],
+  [
+   164,
+   "A crown of water",
+   "Watch a rim rise from the surface. Where does the smooth sheet begin to break into droplets?"
+  ]
+ ],
+ [
+  [
+   104,
+   "Seeing a wall with sound",
+   "A 1 kHz signal meets a wall. Follow the returning wave as it crosses the outgoing field."
+  ],
+  [
+   120,
+   "Where would you sit in a Church?",
+   "Watch the pressure lobes shift between the nave and the transepts as the mode changes."
+  ],
+  [
+   105,
+   "Can a smaller model keep up?",
+   "Compare the acoustic fields side by side. Look for differences in wavefront position as the reduced model predicts the next instant."
+  ],
+  [
+   122,
+   "Letting sound escape",
+   "The edge of a simulation can create an unwanted echo. Watch the outgoing disturbances approach the boundary."
+  ],
+  [
+   117,
+   "Inside the cabin at 555 Hz",
+   "Look at the pressure pattern around the seated listener in this short modal study."
+  ],
+  [
+   121,
+   "An echo in π",
+   "A pulse enters a room shaped like π. Follow the field and the receiver trace together, then try the interactive room below."
+  ]
+ ],
+ [
+  [
+   103,
+   "Two millennia of eclipses",
+   "Intervals between eclipses in Iceland set the spacing of this spiral. Where does the wait grow longest?"
+  ],
+  [
+   22,
+   "A square full of symmetries",
+   "Follow the diagonals. How many new shapes can you see as the pattern evolves?"
+  ],
+  [
+   10,
+   "A kaleidoscope of contours",
+   "Watch the colour bands meet at the centre. Which features repeat across the axes of symmetry?"
+  ],
+  [
+   111,
+   "A question of perspective",
+   "Follow the green grid toward its vanishing point. Which lines look parallel as your viewpoint changes?"
+  ]
+ ],
+ [
+  [
+   107,
+   "A coffee break becomes a lab",
+   "Tiny droplets reveal rising air over my cup. Look for the short bursts of motion above the rim."
+  ],
+  [
+   9,
+   "Storm in a teacup",
+   "Compare the rhythm of the moving interface with the time history on the right."
+  ],
+  [
+   2,
+   "Time in grains",
+   "A simple hourglass becomes a particle flow experiment. Follow the grains through the neck."
+  ],
+  [
+   4,
+   "Suction and lemons",
+   "Which particles lift off the surface and which ones stay behind?"
+  ],
+  [
+   28,
+   "A disc under load",
+   "Watch how a hyperelastic lumbar disc deforms under load."
+  ]
+ ],
+ [
+  [
+   116,
+   "What do you see in a mode?",
+   "While comparing acoustic models I began seeing familiar shapes in the contours. How much of the picture do we supply ourselves?"
+  ],
+  [
+   21,
+   "A flag in the flow",
+   "A crescent and stars interrupt a flowing field. How much of a pattern comes from its boundary?"
+  ],
+  [
+   129,
+   "Where does the water go?",
+   "A World Water Day simulation asks us to notice something easy to overlook during an ordinary day."
+  ],
+  [
+   148,
+   "Inside the black box",
+   "What can we learn by stepping into the unknown? A short visual reflection on uncertainty."
+  ]
+ ],
+ [
+  [
+   15,
+   "Vibrant Love",
+   "My idea of a Valentine involves a heart-shaped domain and a pressure field."
+  ],
+  [
+   7,
+   "From the crease",
+   "Follow a cricket delivery down the pitch through a computational model."
+  ],
+  [
+   3,
+   "A free kick in flight",
+   "A football, a wall and a question about how much a ball can bend in flight."
+  ],
+  [
+   127,
+   "A skull in the wind",
+   "Follow the streamlines around the eye sockets. A macabre twist on a familiar flow visualisation."
+  ],
+  [
+   1,
+   "Love in a bubble",
+   "A single bubble takes the lead in a small multiphase experiment."
+  ]
+ ]
 ];
 const mediaPath=n=>({29:'ventilation-sb.mp4',30:'interactive-labs/media/room-resonance-walkthrough-sb.mp4',31:'church-sb.mp4',32:'hydram-sb.mp4'}[n]||'fields/'+n+'.mp4');
 const scene=q('.scene'),screen=q('.scene video'),rail=q('.filmNav'),bar=q('.scrub'),orbit=q('.mvhero');
@@ -344,6 +513,7 @@ function showClip(n){
  q('.scene .label').textContent='World 0'+(idx+1)+' / 06   ·   Film 0'+(current+1)+' / 0'+clips.length;
  q('.scene h2').innerHTML=worlds[idx][0].replace(' ','<i>')+'</i>';
  q('.scene h3').textContent=title;q('.scene p').textContent=body;
+ screen.classList.toggle('uncropped',id>100);
  screen.removeAttribute('src');screen.poster='fields/'+id+'.jpg';screen.load();screen.dataset.source=mediaPath(id);screen.setAttribute('aria-label',title+' — silent study');bar.value=0;
  [...rail.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===current));sync()
 }
