@@ -626,22 +626,39 @@ let a=document.createElement('a');a.className='entry';a.href='https://www.linked
 #atlas .atMeta{color:#ecd194;flex-wrap:wrap;gap:6px}
 #atlas h3{font:normal clamp(28px,2.75vw,54px)/1.08 B;letter-spacing:-.05em;margin:.65em 0 0;text-wrap:balance}
 #atlas .atScope p{font:clamp(16px,1.14vw,23px)/1.48 D;color:#d2e3e0;margin:1em 0}
-#atlas canvas{width:100%;height:auto;display:block}
-#atlas .atKey{color:#a7ccc6;letter-spacing:.04em;font-size:10px}
+
+
 #atlas .atFoot{border-top:1px solid #d2efe83b;padding-top:16px;flex-wrap:wrap;font-size:15px}
 #atlas .atFoot a{color:#f7d797}
 #atlas a:hover{text-decoration:underline;text-underline-offset:4px}
-#atlas .atRange{white-space:nowrap;display:flex;gap:12px;align-items:center;font:12px P;color:#f1d39e;margin-top:10px}
-#atlas input{flex:1;width:0;min-width:20px;accent-color:#edc780;cursor:ew-resize}
+
+
 #atlas summary{padding:22px 0;cursor:pointer;border-block:1px solid #14343642;margin-top:3vw}
 #atlas details a{display:grid;grid-template-columns:24% 1fr auto;align-items:center;gap:10px;padding:18px 0;font:clamp(16px,1.38vw,26px) D;border-bottom:1px solid #1334}
 #atlas details small{font:12px P;color:#076458}
 #atlas :focus-visible{outline:3px solid #c59948;outline-offset:5px}
 @media(max-width:960px){#atlas .atGrid{display:block}#atlas .atMap{max-width:590px}#atlas .atTitle{display:block;margin:30px 0 0}#atlas .atTitle p{max-width:100%}#atlas .atMap button{font-size:clamp(11px,3vw,18px)}#atlas h2{font-size:12vw}#atlas .atBar{font-size:9px}#atlas details a{display:block}#atlas details small{display:block;margin-bottom:6px}#atlas .atScope{padding:22px}#atlas .atMeta{font-size:10px}#atlas .atFoot{font-size:14px}}
+#atlas .atTabs{display:flex;gap:16px;flex-wrap:wrap;margin:15px 0 12px}
+#atlas .atTabs button,#atlas .atExpand{font:14px D;color:#c5d9d7;padding:6px 0;border-bottom:2px solid transparent}
+#atlas .atTabs button[aria-pressed=true],#atlas .atExpand{color:#ffde99;border-color:currentColor}
+#atlas .atMedia{background:white;border-radius:3px;overflow:hidden}
+#atlas .atMedia>*{display:block;width:100%;height:clamp(222px,20vw,430px);object-fit:contain}
+#atlas .atMedia video{background:#061920}
+#atlas .atCap{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#cee3df;font:14px/1.35 D;margin-top:12px}
+#atlas .atExpand{flex-shrink:0}
+#atlas .atCredit{font:12px/1.5 D;color:#add0cc;margin-top:5px}
+#atlas .atCredit a{text-decoration:underline}
+#atlas dialog{width:min(96vw,1550px);max-width:none;border:0;padding:14px;background:#09262e;color:white}
+#atlas dialog::backdrop{background:#05181fe8}
+#atlas dialog button{float:right;color:#ffe2a7;padding:6px}
+#atlas dialog p{margin:5px 0 15px}
+#atlas dialog div{clear:both;overflow:auto;background:white;max-height:75dvh}
+#atlas dialog img{display:block;margin:auto;width:100%;min-width:720px;object-fit:contain}
+@media(max-width:600px){#atlas .atMedia>*{height:auto;max-height:245px}#atlas .atTabs{gap:4px 12px}#atlas .atTabs button{font-size:13px}#atlas .atCap{font-size:13px}#atlas .atScope{padding:17px}}
 </style>
 <section id="atlas" aria-labelledby="atlas-title">
 <div class="atBar"><span>04　/　Trajectory</span><a href="research/index.html">Research overview ↗</a></div>
-<div class="atTitle"><h2 id="atlas-title">Research <i>Atlas.</i></h2><p>How much physics can a smaller model retain? Explore six questions that connect my research.</p></div>
+<div class="atTitle"><h2 id="atlas-title">Research <i>Atlas.</i></h2><p>Explore six research questions through published figures and simulation footage.</p></div>
 <div class="atGrid">
 <div class="atMap" role="group" aria-label="Choose a research territory">
 <svg viewBox="0 0 540 500" aria-hidden="true" fill="none"><defs><radialGradient id="atGlow"><stop stop-color="#129783" stop-opacity=".25"/><stop offset="1" stop-color="#109782" stop-opacity="0"/></radialGradient></defs>
@@ -651,9 +668,9 @@ let a=document.createElement('a');a.className='entry';a.href='https://www.linked
 </div>
 <div class="atScope">
 <div aria-live="polite"><div class="atMeta"><span id="atName"></span><span id="atStatus"></span></div><h3 id="atQ"></h3></div>
-<canvas width="1040" height="330" aria-hidden="true"></canvas>
-<div class="atKey" id="atHint"></div>
-<label class="atRange"><span id="atParam"></span><input type="range" min="0" max="100" value="50"><output></output></label>
+<div class="atTabs"></div><div class="atMedia"></div>
+<div class="atCap"><span id="atHint"></span><button class="atExpand">Enlarge ↗</button></div><div class="atCredit"></div>
+<dialog aria-label="Enlarged research figure"><button>Close ×</button><p></p><div tabindex="0"><img alt=""></div></dialog>
 <p id="atAnswer"></p><div class="atFoot"></div>
 </div></div>
 <details><summary>Selected publications and presentations　 /　 06</summary>
@@ -667,16 +684,35 @@ let a=document.createElement('a');a.className='entry';a.href='https://www.linked
 </section>
 <script>
 (()=>{
-const root=document.querySelector('#atlas'),get=s=>root.querySelector(s),map=get('.atMap'),papers=[...root.querySelectorAll('details a')],slider=get('input'),c=get('canvas').getContext('2d'),tau=Math.PI*2;
+const root=document.querySelector('#atlas'),get=s=>root.querySelector(s),map=get('.atMap'),papers=[...root.querySelectorAll('details a')];
+const tau=2*Math.PI;
 const data=[
-['Structure-preserving<br>ROM','IJNME · 2026','Why would a fading sound grow in a simulation?','A reduced model can introduce artificial growth. Our structure-preserving formulation improved stability and delivered a 100× speedup in the reported 2D studies.','Illustration · teal decays, gold grows','Time','Read the paper',0,'View research','research/index.html'],
-['Parametric &<br>data-driven ROM','Preprint · ongoing','Can we change the walls without starting over?','I study how well a model can predict sound in a room when its walls absorb more or less energy. Our preprint examines what happens when training data are sparse.','Illustration · successive reflections','Reflection','Read the preprint',1,'Research project','https://acute.hi.is/projects/reduced-order-modeling-rom-of-room-acoustic-simulations/'],
-['Computational<br>acoustics','Interactive lab','Where does a room go quiet?','An ideal room mode has pressure nodes where the pressure fluctuation vanishes. Move the microphone across this first lengthwise mode and compare the centre with either wall.','Ideal rigid room · position and pressure magnitude','Position','Room Resonance Lab','https://labs.preciouscompute.com/room-resonance/','Room Excitation Lab','https://labs.preciouscompute.com/room-excitation/'],
-['Scientific<br>computing','Ongoing research','How fine should a solver’s grid be?','I develop and test numerical solvers for wave propagation. Try sampling the same wave with fewer points. The straight segments show what a coarse representation misses.','Illustration · sine wave and linear interpolation','Intervals','Explore the labs','https://labs.preciouscompute.com/','Research overview','research/index.html'],
-['Sustainable<br>engineering','IGEC · 2025','Can wind clear stale air from a restroom?','We compared simulated suction with measurements and tracked a tracer in the room. The example here shows ideal mixing. Real airflow can leave pockets of stale air behind.','Ideal mixing · tracer remaining after air changes','Air changes','Ventilation study',2,'Marine propulsion',5],
-['Technology<br>& society','IGEC · 2025','Who benefits from Iceland’s data centre growth?','In The Cloud Beneath the Ice, we examined electricity demand, economic trade-offs and potential effects on marine ecosystems. Explore how one use of a fixed electricity budget leaves less for others.','Hypothetical allocation · gold share for data centres','Share','Read the study',3,'Iceland research','iceland-cfd/index.html#related-iceland-research']
+['Structure-preserving<br>ROM','IJNME · 2026','When does a smaller model become unstable?',[
+['Error','error','Fig. 8 · Pressure error versus reduced basis size','Compare the upper and lower rows for the same boundaries. Adding more modes alone did not prevent error spikes in the pressure–velocity formulation.','Six plots compare pressure–velocity and pressure–potential models at three boundary conditions over 0.2 seconds.'],
+['CPU time','cost','Fig. 15 · CPU time versus model size and error','The study reports a 100× speedup for stable model reduction in the tested 2D cases. The lower row shows why runtime needs to be read alongside error.','CPU time plotted against basis size above and pressure error below.']
+],'Read the paper',0,'Research overview','research/index.html'],
+['Parametric &<br>data-driven ROM','SSRN · Preprint','Can a surrogate predict a wave field?',[
+['Comparison',105,'Public demonstration · Full-order field and GPR prediction','Watch the wavefronts side by side. Our preprint asks how sparse the training data can become before predictions lose accuracy. The clip shows one example.','Full-order pressure field on the left and a Gaussian process regression prediction on the right.']
+],'Read the preprint',1,'Original demonstration','https://www.linkedin.com/feed/update/urn:li:activity:7462828308783644672/'],
+['Computational<br>acoustics','Public simulations','Where would you sit in a Church?',[
+['Church modes',120,'Simulation · Normalised acoustic pressure','Follow the pressure lobes across the nave as the mode changes. A seat near a pressure minimum for one mode may be near a maximum for another.','Changing acoustic mode shapes in a Church floor plan.'],
+['Echolocation',104,'Simulation · A 1 kHz signal meets a wall','Follow the returning wave as it crosses the outgoing signal. This simplified study illustrates how a reflection can carry information about a nearby surface.','Wavefronts from a source interacting with a wall.']
+],'Church study','https://www.linkedin.com/feed/update/urn:li:activity:7177782421533179904/','Echolocation study','https://www.linkedin.com/feed/update/urn:li:activity:7468451407830966272/'],
+['Scientific<br>computing','IJNME · 2026','What changes before model reduction?',[
+['Solver timing','solver','Fig. 3 · Full-order CPU time by boundary condition','For frequency-independent boundaries, the pressure–potential formulation took 31 seconds versus 123.42 seconds for pressure–velocity. These timings compare full-order solvers.','Paired CPU times for three boundary conditions with a speedup curve.'],
+['Moving mesh',25,'Separate CFD demonstration · Overset mesh','A different numerical challenge arises when a rotor moves through a flow. Watch the local mesh move relative to the background grid.','An overset mesh moving around a rotor.']
+],'Solver paper',0,'Explore the labs','https://labs.preciouscompute.com/'],
+['Sustainable<br>engineering','IGEC · 2025','Does a spinning fan always clear air faster?',[
+['CO₂ decay','tracer','Fig. 4 · CO₂ mass over 700 seconds','At 4.55 m/s wind, the stationary fan (C) cleared the tracer faster than the fan rotating at 108 rpm (B) in this simulation. Case A shows the near-still-air baseline.','Three simulated CO₂ mass histories. The green curve falls fastest after emission stops.'],
+['Validation','suction','Fig. 2 · Predicted and measured suction velocities','We compared CFD suction velocities with measurements before studying tracer removal. This comparison validates the airflow prediction at the tested points.','Predicted suction velocity versus measurements with a linear fit.'],
+['Flow field',29,'CFD demonstration · Tracer transport','The spatial field shows where tracer remains in the room. The decay plot summarises the total mass over time.','Simulated tracer concentration in a ventilated room.']
+],'Ventilation study',2,'Marine propulsion',5],
+['Technology<br>& society','IGEC · 2025','What does Iceland’s digital infrastructure demand?',[
+['Electricity','demand','Fig. 5 · Large data centres in Iceland, 2014–2019','Electricity use by large data centres exceeded 800 GWh in 2019. Our conference paper asks what this growth means for other users of Iceland’s electricity.','Annual electricity use in GWh from 2014 through 2019.'],
+['Seabed','cable','Figs. 10–11 · Cable domain and temperature field','We modelled a buried cable in a 2D section of sediment and seawater. The field shows simulated temperatures under prescribed heating. Ecological effects require separate evidence.','Cable cross-section in sediment and calculated temperature in kelvin.']
+],'Read the study',3,'Iceland research','iceland-cfd/index.html#related-iceland-research']
 ];
-let active=0,buttons=[],lines=[],values=[65,78,30,14,35,28];
+let buttons=[],lines=[];
 const svg=(parent,name,attr)=>{let e=document.createElementNS('http://www.w3.org/2000/svg',name);for(let k in attr)e.setAttribute(k,attr[k]);parent.append(e);return e};
 for(let i=0;i<44;i++)svg(get('#atCore'),'ellipse',{cx:270,cy:236,rx:78+10*Math.sin(i*.42),ry:28+13*Math.cos(i*.27),transform:'rotate('+i*4.1+' 270 236)',stroke:i%6?'#04665f':'#be8536','stroke-opacity':.68,'stroke-width':.8});
 data.forEach(([name],i)=>{
@@ -686,30 +722,32 @@ b.style.left=x/5.4+'%';b.style.top=(y+19)/5+'%';b.innerHTML='<span>0'+(i+1)+'</s
 b.onclick=()=>select(i);b.onkeydown=e=>{if(!['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();let j=(i+(['ArrowRight','ArrowDown'].includes(e.key)?1:5))%6;buttons[j].focus();select(j)}
 });
 function select(i){
-active=i;const [name,status,q,answer,hint,param,...links]=data[i];
+const [name,status,q,items,...links]=data[i];
 buttons.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);lines[j].setAttribute('stroke',j===i?'#b3792d':'#7cafa5');lines[j].setAttribute('stroke-width',j===i?2.4:.75)});
-get('#atName').textContent='0'+(i+1)+' / '+name.replace('<br>',' ');get('#atStatus').textContent=status;get('#atQ').textContent=q;get('#atAnswer').textContent=answer;get('#atHint').textContent=hint;get('#atParam').textContent=param;slider.setAttribute('aria-label',param);slider.value=values[i];get('.atFoot').replaceChildren();
+get('#atName').textContent='0'+(i+1)+' / '+name.replace('<br>',' ');get('#atQ').textContent=q;
+get('.atFoot').replaceChildren();
 for(let j=0;j<4;j+=2){let a=document.createElement('a'),u=links[j+1];a.href=typeof u==='number'?papers[u].href:u;a.textContent=links[j]+' ↗';get('.atFoot').append(a)}
-draw()
+const tabs=get('.atTabs'),frame=get('.atMedia'),dialog=get('dialog');
+tabs.replaceChildren();
+function show(j){
+const [title,file,caption,body,alt]=items[j],film=typeof file==='number';
+get('#atStatus').textContent=file===25?'CFD · Demonstration':status;
+[...tabs.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===j));
+get('#atHint').textContent=caption;get('#atAnswer').textContent=body;
+const m=document.createElement(film?'video':'img');
+if(film){m.setAttribute('aria-label',alt);m.muted=true;m.controls=true;m.playsInline=true;m.preload='none';m.poster='fields/'+file+'.jpg';m.src=file===29?'ventilation-sb.mp4':'fields/'+file+'.mp4'}
+else{m.src='evidence/'+file+'.png';m.alt=alt;m.loading='lazy'}
+frame.querySelector('video')?.pause();frame.replaceChildren(m);
+get('.atCredit').innerHTML=film?'Satish Bonthu · Silent excerpt':i===0||i===3?'Bonthu et al. · IJNME 2026 · Figure excerpt · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>':'Bonthu &amp; Unnthorsson · IGEC 2025 · Figure excerpt';
+const expand=get('.atExpand');expand.hidden=film;
+if(!film)expand.onclick=()=>{let pic=dialog.querySelector('img');pic.src=m.src;pic.alt=alt;dialog.querySelector('p').textContent=caption;dialog.showModal();dialog.querySelector('div').scrollTo(0,0)};
 }
-function draw(){
-let v=+slider.value,t=v/100,n=4+Math.round(t*52),out=v+'%',gold='#f5c67b',mint='#77e8d2';values[active]=v;c.clearRect(0,0,1040,330);
-function line(points,col,w=2){c.beginPath();points.forEach(([x,y])=>c.lineTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.stroke()}
-function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
-function curve(fn,col,w=3,N=600){line(Array.from({length:N+1},(_,j)=>[20+1000*j/N,165-fn(j/N)]),col,w)}
-for(let j=0;j<=20;j++)line([[20+j*50,30],[20+j*50,300]],'#addbd521',1);
-for(let j=0;j<7;j++)line([[20,30+j*45],[1020,30+j*45]],'#addbd521',1);
-if(active===0){
-for(let k of [1,-1]){let f=x=>35*Math.exp(k*x*1.3)*Math.sin(12*tau*x),color=k===1?gold:mint;curve(f,color+'50');line(Array.from({length:401},(_,j)=>[20+1000*t*j/400,165-f(t*j/400)]),color,4);dot(20+t*1000,165-f(t),6,color)}
-line([[20+t*1000,25],[20+t*1000,305]],'#fff9');}
-if(active===1){for(let j=0;j<12;j++){let h=130*t**j;line([[30+j*89,165-h],[30+j*89,165+h]],mint,4);dot(30+j*89,165-h,6,gold)}}
-if(active===2){for(let j=0;j<=60;j++){let h=Math.cos(Math.PI*j/60);for(let k=-10;k<=10;k++)dot(20+j*1000/60,165+k*12,1+5*Math.abs(h),h>0?mint:gold)}line([[20+t*1000,18],[20+t*1000,312]],'white',4);out=v+'% · '+Math.round(Math.abs(Math.cos(Math.PI*t))*100)+'% level'}
-if(active===3){let f=x=>105*Math.sin(3*tau*x);curve(f,mint);curve(f,gold,3,n);for(let j=0;j<=n;j++)dot(20+1000*j/n,165-f(j/n),6,gold);out=n}
-if(active===4){for(let j=0;j<500;j++)dot(30+j%50*20,48+Math.floor(j/50)*26,7,j%50*10+Math.floor(j/50)<500*Math.exp(-5*t)?mint:'#ffffff19');out=(5*t).toFixed(2)+' · '+(100*Math.exp(-5*t)).toFixed(1)+'% left'}
-if(active===5){for(let j=0;j<100;j++){let x=28+j%25*41,y=60+Math.floor(j/25)*68;line([[x,y],[x,y+48]],j<v?gold:mint,30)}}
-get('output').textContent=out;slider.setAttribute('aria-valuetext',String(out))
+if(items.length>1)items.forEach(([title],j)=>{const b=document.createElement('button');b.textContent=title;b.onclick=()=>show(j);tabs.append(b)});
+show(0)
 }
-slider.oninput=draw;select(0)
+get('dialog button').onclick=()=>get('dialog').close();
+new IntersectionObserver(([e])=>{if(!e.isIntersecting)get('.atMedia video')?.pause()}).observe(get('.atMedia'));
+select(0)
 })();
 </script>
 <section id=work><small class=tiny>Consulting / Selected work</small><h2>Engineering in practice.</h2><div class=works><a href="iceland-cfd/index.html#engineering"><small class=tiny>01 / Marine propulsion</small><h3>Propeller retrofit ↗</h3><p>Could a different propeller improve a whale-watching vessel’s hydrodynamic efficiency?</p></a><a href="iceland-cfd/index.html#cavitation"><small class=tiny>02 / Multiphase flow</small><h3>Heat-pump piping ↗</h3><p>Where do local pressure drops put a heat-pump piping system at risk of cavitation?</p></a><a href="consulting/index.html"><small class=tiny>03 / Portfolio</small><h3>Work by region ↗</h3><p>Explore projects in India, South Korea, Iceland and across Europe.</p></a></div><div class="extra"><a href="career-archive/index.html">Career archive ↗</a><a href="fun-projects/index.html">Earlier experiments ↗</a><a href="https://github.com/Satish-Bonthu">GitHub ↗</a></div><a href="#top">Back to the eight dimensions ↑</a></section>
