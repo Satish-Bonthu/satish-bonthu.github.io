@@ -266,6 +266,9 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 #multiverse .scene[data-long] h2{font-size:min(5.3vw,98px)}
 #multiverse .scene[data-long] h2 i{white-space:normal}
 @media(max-width:900px){#multiverse .mvnav button{font-size:clamp(11px,3vw,15px)}#multiverse .scene[data-long] h2{font-size:clamp(34px,9vw,58px)}#multiverse .scene .story{min-width:0}#multiverse .sceneFoot{min-width:0}#multiverse .filmNav button{flex-basis:64px}}
+#multiverse .mvnav{grid-template-columns:repeat(5,minmax(0,1fr))}
+#multiverse .mvnav button{align-self:stretch;justify-content:center}
+@media(max-width:700px){#multiverse .mvnav{grid-template-columns:repeat(2,minmax(0,1fr))}#multiverse .mvnav button{flex-direction:row;text-align:left;justify-content:start;gap:6px;font-size:clamp(12px,3.4vw,15px);padding:7px 2px}#multiverse .mvnav canvas{width:10vw}}
 </style><section id="multiverse">
 <div class="mvbar"><span>03 / Physics Multiverse &nbsp; <strong>· &nbsp; Beyond the solver</strong></span><div class="mvtools"><button id="viewMode" aria-pressed="false">Orbit view</button><button id="mvpause">Pause</button><button aria-label="Previous world" id="prevW">←</button><button id="nextW" aria-label="Next world">→</button></div></div>
 <div class="scene">
@@ -278,19 +281,19 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 <div class="mvlinks"><a id="worldSource" target="_blank" rel="noopener" class="primary"></a><a href="#playground">Try the π room ↓</a></div></div></div>
 <div class="mvart"><canvas id="cosmos" tabindex="0" aria-label="Interactive mathematical illustration. Drag or use arrow keys to rotate."></canvas>
 <label class="readout"><span id="param"></span><input type="range" min="0" max="100" id="shapeW" aria-labelledby="param"><span>Drag to orbit</span></label></div></div>
-<div class="mvnav" aria-label="Explore nine worlds"></div>
+<div class="mvnav" aria-label="Explore ten worlds"></div>
 </section>
 <script>
 (()=>{
 const root=document.querySelector('#multiverse'),q=x=>root.querySelector(x),cv=q('#cosmos'),range=q('#shapeW'),tau=2*Math.PI,{cos,sin,sqrt}=Math;
 const pad=n=>String(n).padStart(2,'0');
-const worlds=[["Fluid Fantasies", 166, "A sphere inside a sphere", "I spun the inner sphere at 180 rpm and held the outer one still. In the narrow gap, the fluid organised itself into rings. Here’s my artistic take on that flow.", "6828407360772562944", "See the CFD", "Twist"], ["Acoustic Adventures", 201, "Can an echo reveal a wall?", "A click travels out. A reflection comes back. In my echolocation animation, that tiny delay tells a listener something about the space ahead.", "7468451407830966272", "See the echo", "Wave spacing"], ["Mathematical Mischief", 40, "A tunnel through 2,000 years", "I turned Iceland’s eclipse dates into a tunnel. Each turn marked an interval between eclipses. The longer the wait, the wider the passage.", "7493298496691671040", "Travel through time", "Curvature"], ["Everyday Physics", 32, "A crown that lasts a moment", "When water strikes water, a rim rises, stretches and breaks into droplets.", "6644304888748740608", "See the splash", "Rim height"], ["Physics & Philosophy", 272, "What do we overlook?", "A small change in the way we use water can be difficult to see until we watch it in motion.", "6911980541273653248", "Water in motion", "Pattern"], ["Games & Sport", 345, "From the crease", "Follow a cricket delivery, then switch to a football free kick to compare the trajectories.", "6718908741917523968", "Watch the delivery", "Spin"], ["Flow Visualization", 24, "My coffee break became a lab", "While filling a cup, I noticed tiny droplets tracing the rising air. The plume came in bursts. I reached for my camera.", "7378352219039035392", "See the plume", "Swirl"], ["Wind & Landmarks", 184, "Wind around a Church", "How does the stepped silhouette of Hallgrímskirkja Church redirect the air above Reykjavík?", "6880236441394278400", "See the airflow", "Height"], ["Particles & Droplets", 48, "A shower of particles", "Each drop follows its own path. Drag to rotate this illustration, or open the lab to experiment.", "particle-shower.html", "Try the lab", "Spread"]];
+const worlds=[["Fluid Fantasies", 166, "A sphere inside a sphere", "I spun the inner sphere at 180 rpm and held the outer one still. In the narrow gap, the fluid organised itself into rings. Here’s my artistic take on that flow.", "6828407360772562944", "See the CFD", "Twist"], ["Acoustic Adventures", 201, "Can an echo reveal a wall?", "A click travels out. A reflection comes back. In my echolocation animation, that tiny delay tells a listener something about the space ahead.", "7468451407830966272", "See the echo", "Wave spacing"], ["Mathematical Mischief", 40, "A tunnel through 2,000 years", "I turned Iceland’s eclipse dates into a tunnel. Each turn marked an interval between eclipses. The longer the wait, the wider the passage.", "7493298496691671040", "Travel through time", "Curvature"], ["Everyday Physics", 32, "A crown that lasts a moment", "When water strikes water, a rim rises, stretches and breaks into droplets.", "6644304888748740608", "See the splash", "Rim height"], ["Physics & Philosophy", 272, "What do we overlook?", "A small change in the way we use water can be difficult to see until we watch it in motion.", "6911980541273653248", "Water in motion", "Pattern"], ["Games & Sport", 345, "From the crease", "Follow a cricket delivery, then switch to a football free kick to compare the trajectories.", "6718908741917523968", "Watch the delivery", "Spin"], ["Flow Visualization", 24, "My coffee break became a lab", "While filling a cup, I noticed tiny droplets tracing the rising air. The plume came in bursts. I reached for my camera.", "7378352219039035392", "See the plume", "Swirl"], ["Wind & Landmarks", 184, "Wind around a Church", "How does the stepped silhouette of Hallgrímskirkja Church redirect the air above Reykjavík?", "6880236441394278400", "See the airflow", "Height"], ["Particles & Droplets", 48, "A shower of particles", "Each drop follows its own path. Drag to rotate this illustration, or open the lab to experiment.", "particle-shower.html", "Try the lab", "Spread"], ["Halloween Flows", 28, "A vortex in the cauldron", "Turn up the swirl and watch the centre of the liquid dip. Drag to inspect the surface from the side.", "https://www.linkedin.com/feed/update/urn:li:activity:6998770923201789952/", "Skull Candy", "Swirl"]];
 let idx=0,angle=0,tilt=0,t=0,last=0,active=false,stop=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,knob=.5;
 function art(canvas,id,mini=false){
 let c=canvas.getContext('2d'),d=mini?2:Math.min(1.6,devicePixelRatio),W=Math.round(canvas.clientWidth*d),H=Math.round(canvas.clientHeight*d);
 if(!W||!H)return;if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
 c.clearRect(0,0,W,H);c.save();c.translate(W/2,H/2);let sc=Math.min(W,H)/(mini?2.98:3.55);c.scale(sc,sc);
-let hue=worlds[id][1],time=mini?0:t,k=mini?.5:knob,yaw=mini?0:angle+time*.13,pitch=(mini?0:tilt)+[.52,-.56,.3,0,-.56,.14,.24,-.32,.06][id],cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+let hue=worlds[id][1],time=mini?0:t,k=mini?.5:knob,yaw=mini?0:angle+time*.13,pitch=(mini?0:tilt)+[.52,-.56,.3,0,-.56,.14,.24,-.32,.06,.48][id],cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch);
 if(!mini){
 let seed=121;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 for(let i=0;i<470;i++){c.fillStyle='rgba(190,223,219,'+rand()*.49+')';let r=.002+rand()*.007;c.fillRect(rand()*4.3-2.15,rand()*3.6-1.8,r,r)}
@@ -317,6 +320,7 @@ else if(id===4){x=(i/cols-.5)*2.15;z=(v-.5)*2.15;y=.49*cos((2+5*k)*x+time*.5)*co
 else if(id===3){r=.5+.75*v;x=r*cos(u);z=r*sin(u);y=(v-.5)*.8+v**4*(.6+k*.6)*(.45+.45*cos(11*u+time))}
 else if(id===5){r=1.18*sin(v*3.14159);x=r*cos(u+k*b);z=r*sin(u+k*b);y=1.18*cos(v*3.14159)}
 else if(id===7){r=(.19+.69*(1-v))*(1+.22*cos(3*u));x=r*cos(u);z=r*sin(u);y=(v-.5)*(2+k)}
+else if(id===9){r=1.25*v;x=r*cos(u);z=r*sin(u);y=.35-(.3+k)/(1+14*r*r)+.07*sin(4*u+12*r-time*3)*r}
 else if(id===8){r=(.1+v*(k+.4))*(1+.1*sin(4*u+time));x=r*cos(u);z=r*sin(u);y=1.1-2.2*v+.08*sin(12*u+time)}
 else {r=(.91+.09*sin(time*3)*k)*(.35+.65*sin(b/2));x=r*1.22*sin(u)**3;y=-r*(13*cos(u)-5*cos(2*u)-2*cos(3*u)-cos(4*u)+2)/14;z=.49*cos(b/2)}
 let X=x*cy+z*sy,Z=z*cy-x*sy,Y=y*cp-Z*sp,D=y*sp+Z*cp,F=4.9/(5-D);X*=F;Y*=F;
@@ -329,7 +333,7 @@ c.restore()
 function paintWorld(){art(cv,idx)}
 function select(i){clearTimeout(hoverTimer);idx=(i+worlds.length)%worlds.length;inspect(false);populate();angle=tilt=t=0;range.value=50;knob=.5;
 let [name,h,title,copy,link,cta,param]=worlds[idx];root.style.setProperty('--h',h);
-q('#worldNo').textContent='0'+(idx+1)+' / '+pad(worlds.length)+'   ·   '+name;q('#worldTitle').textContent=title;q('#worldCopy').textContent=copy;q('#param').textContent=param;
+q('#worldNo').textContent=pad(idx+1)+' / '+pad(worlds.length)+'   ·   '+name;q('#worldTitle').textContent=title;q('#worldCopy').textContent=copy;q('#param').textContent=param;
 q('#worldSource').href=link==='particle-shower.html'?link:'https://www.linkedin.com/feed/update/urn:li:activity:'+link+'/';q('#worldSource').textContent=cta+' ↗';
 root.querySelectorAll('.mvnav button').forEach((b,j)=>b.setAttribute('aria-pressed',j===idx));paintWorld()}
 worlds.forEach(([name],i)=>{let b=document.createElement('button');b.innerHTML='<canvas width="120" height="120" aria-hidden="true"></canvas><span>'+name.replace(' ','<br>')+'</span>';b.onclick=()=>select(i);q('.mvnav').append(b)});
@@ -343,191 +347,7 @@ cv.onpointermove=e=>{if(drag){angle=drag[2]+(e.clientX-drag[0])*.012;tilt=drag[3
 cv.onlostpointercapture=()=>drag=null;cv.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();angle+=e.key==='ArrowLeft'?-.15:e.key==='ArrowRight'?.15:0;tilt+=e.key==='ArrowUp'?-.15:e.key==='ArrowDown'?.15:0;paintWorld()}};
 new IntersectionObserver(([e])=>active=e.isIntersecting).observe(cv);
 function frame(now){if(mode&&active&&!stop&&!drag&&now-last>40){t+=Math.min(.08,(now-last)/1000);last=now;paintWorld()}requestAnimationFrame(frame)}
-const movies=[
- [
-  [
-   26,
-   "A sphere inside a sphere",
-   "The inner sphere turns at 180 rpm. Watch the bands that form in the thin gap between the spheres."
-  ],
-  [
-   27,
-   "Inside a gearbox",
-   "Follow the oil as the rotating gear carries it out of the bath."
-  ],
-  [
-   32,
-   "Hydraulic ram",
-   "A closer look at the flow inside a hydraulic ram."
-  ]
- ],
- [
-  [
-   23,
-   "Across the auditorium",
-   "Follow a pressure pulse as it reaches the seating tiers and reflects from the auditorium walls."
-  ],
-  [
-   201,
-   "Coffin box modes",
-   "At around 600 Hz, where do the largest pressure variations appear inside this tapered cavity?"
-  ],
-  [
-   15,
-   "Acoustics of a heart",
-   "Follow the pressure lobes as the acoustic mode changes inside a heart-shaped cavity."
-  ],
-  [
-   116,
-   "Modes in a 2D rectangle",
-   "Watch the nodal lines divide the rectangular domain as the acoustic mode changes."
-  ],
-  [
-   104,
-   "Seeing a wall with sound",
-   "A 1 kHz signal meets a wall. Follow the returning wave as it crosses the outgoing field."
-  ],
-  [
-   120,
-   "Where would you sit in a Church?",
-   "Watch the pressure lobes shift between the nave and the transepts as the mode changes."
-  ],
-  [
-   105,
-   "Can a smaller model keep up?",
-   "Compare the acoustic fields side by side. Look for differences in wavefront position as the reduced model predicts the next instant."
-  ],
-  [
-   122,
-   "Letting sound escape",
-   "The edge of a simulation can create an unwanted echo. Watch the outgoing disturbances approach the boundary."
-  ],
-  [
-   117,
-   "Inside the cabin at 555 Hz",
-   "Look at the pressure pattern around the seated listener in this short modal study."
-  ],
-  [
-   121,
-   "An echo in π",
-   "A pulse enters a room shaped like π. Follow the field and the receiver trace together, then try the interactive room below."
-  ]
- ],
- [
-  [
-   103,
-   "Two millennia of eclipses",
-   "Intervals between eclipses in Iceland set the spacing of this spiral. Where does the wait grow longest?"
-  ],
-  [
-   22,
-   "A square full of symmetries",
-   "Follow the diagonals. How many new shapes can you see as the pattern evolves?"
-  ],
-  [
-   10,
-   "A kaleidoscope of contours",
-   "Watch the colour bands meet at the centre. Which features repeat across the axes of symmetry?"
-  ],
-  [
-   111,
-   "A question of perspective",
-   "Follow the green grid toward its vanishing point. Which lines look parallel as your viewpoint changes?"
-  ]
- ],
- [
-  [
-   164,
-   "A crown of water",
-   "Watch a rim rise from the surface. Where does the smooth sheet begin to break into droplets?"
-  ],
-  [
-   9,
-   "Storm in a teacup",
-   "Compare the rhythm of the moving interface with the time history on the right."
-  ],
-  [
-   28,
-   "A disc under load",
-   "Watch how a hyperelastic lumbar disc deforms under load."
-  ],
-  [
-   1,
-   "Love in a bubble",
-   "A single bubble takes the lead in a small multiphase experiment."
-  ]
- ],
- [
-  [
-   21,
-   "A flag in the flow",
-   "A crescent and stars interrupt a flowing field. How much of a pattern comes from its boundary?"
-  ],
-  [
-   129,
-   "Where does the water go?",
-   "A World Water Day simulation asks us to notice something easy to overlook during an ordinary day."
-  ],
-  [
-   148,
-   "Inside the black box",
-   "What can we learn by stepping into the unknown? A short visual reflection on uncertainty."
-  ]
- ],
- [
-  [
-   7,
-   "From the crease",
-   "Follow a cricket delivery down the pitch through a computational model."
-  ],
-  [
-   3,
-   "A free kick in flight",
-   "A football, a wall and a question about how much a ball can bend in flight."
-  ]
- ],
- [
-  [
-   107,
-   "A coffee break becomes a lab",
-   "Tiny droplets reveal rising air over my cup. Look for the short bursts of motion above the rim."
-  ],
-  [
-   127,
-   "A skull in the wind",
-   "Follow the streamlines around the eye sockets. A macabre twist on a familiar flow visualisation."
-  ]
- ],
- [
-  [
-   13,
-   "Wind around Burj Khalifa",
-   "Trace the air as it passes the tower and curls into its wake."
-  ],
-  [
-   31,
-   "Hallgrímskirkja Church",
-   "How does the silhouette of a Reykjavík landmark shape the wind around it?"
-  ]
- ],
- [
-  [
-   8,
-   "A shower of particles",
-   "Follow the droplets past the figures, then try the interactive particle shower below."
-  ],
-  [
-   2,
-   "Time in grains",
-   "A simple hourglass becomes a particle flow experiment. Follow the grains through the neck."
-  ],
-  [
-   4,
-   "Suction and lemons",
-   "Which particles lift off the surface and which ones stay behind?"
-  ]
- ]
-];
+const movies=[[[26, "A sphere inside a sphere", "The inner sphere turns at 180 rpm. Watch the bands that form in the thin gap between the spheres."], [27, "Inside a gearbox", "Follow the oil as the rotating gear carries it out of the bath."], [32, "Hydraulic ram", "A closer look at the flow inside a hydraulic ram."]], [[23, "Across the auditorium", "Follow a pressure pulse as it reaches the seating tiers and reflects from the auditorium walls."], [201, "Coffin box modes", "At around 600 Hz, where do the largest pressure variations appear inside this tapered cavity?"], [15, "Acoustics of a heart", "Follow the pressure lobes as the acoustic mode changes inside a heart-shaped cavity."], [116, "Modes in a 2D rectangle", "Watch the nodal lines divide the rectangular domain as the acoustic mode changes."], [104, "Seeing a wall with sound", "A 1 kHz signal meets a wall. Follow the returning wave as it crosses the outgoing field."], [120, "Where would you sit in a Church?", "Watch the pressure lobes shift between the nave and the transepts as the mode changes."], [105, "Can a smaller model keep up?", "Compare the acoustic fields side by side. Look for differences in wavefront position as the reduced model predicts the next instant."], [122, "Letting sound escape", "The edge of a simulation can create an unwanted echo. Watch the outgoing disturbances approach the boundary."], [117, "Inside the cabin at 555 Hz", "Look at the pressure pattern around the seated listener in this short modal study."], [121, "An echo in π", "A pulse enters a room shaped like π. Follow the field and the receiver trace together, then try the interactive room below."], [211, "An Easter egg under pressure", "Watch the bands of acoustic pressure bend around the egg’s tapered end."], [212, "How a flute finds its voice", "A narrow jet meets a sharp edge. Watch the pressure trace settle into a regular oscillation."], [215, "Inside a plenum chamber", "Follow the air around the duct bend and into the chamber to see where a jet could generate noise."], [220, "A wave meets Putin", "Follow the pressure wave as it reaches the face and wraps around the head. Compare the two sides as it passes."]], [[216, "Pink π in rotation", "As the camera circles π, watch the wake emerge from behind its two legs."], [103, "Two millennia of eclipses", "Intervals between eclipses in Iceland set the spacing of this spiral. Where does the wait grow longest?"], [22, "A square full of symmetries", "Follow the diagonals. How many new shapes can you see as the pattern evolves?"], [10, "A kaleidoscope of contours", "Watch the colour bands meet at the centre. Which features repeat across the axes of symmetry?"], [111, "A question of perspective", "Follow the green grid toward its vanishing point. Which lines look parallel as your viewpoint changes?"]], [[164, "A crown of water", "Watch a rim rise from the surface. Where does the smooth sheet begin to break into droplets?"], [9, "Storm in a teacup", "Compare the rhythm of the moving interface with the time history on the right."], [28, "A disc under load", "Watch how a hyperelastic lumbar disc deforms under load."], [1, "Love in a bubble", "A single bubble takes the lead in a small multiphase experiment."]], [[221, "Blue and yellow", "The colours of Ukraine’s flag meet along a quiet line. A ripple grows, curls and rolls into a pair of vortices."], [21, "A flag in the flow", "A crescent and stars interrupt a flowing field. How much of a pattern comes from its boundary?"], [129, "Where does the water go?", "A World Water Day simulation asks us to notice something easy to overlook during an ordinary day."], [148, "Inside the black box", "What can we learn by stepping into the unknown? A short visual reflection on uncertainty."]], [[7, "From the crease", "Follow a cricket delivery down the pitch through a computational model."], [3, "A free kick in flight", "A football, a wall and a question about how much a ball can bend in flight."], [217, "Can flow solve a maze?", "Pick a route through the maze, then see which passages carry the fastest flow."]], [[213, "ATV in the wake", "In this large eddy simulation, follow the swirling structures that trail the wheels and bodywork."], [107, "A coffee break becomes a lab", "Tiny droplets reveal rising air over my cup. Look for the short bursts of motion above the rim."], [210, "Two kinds of ice", "Why does one patch look cloudy while its neighbour stays clear? Look for tiny bubbles trapped in the ice."], [219, "A vortex from the window seat", "Watch for a fleeting thread of condensation over the wing."]], [[13, "Wind around Burj Khalifa", "Trace the air as it passes the tower and curls into its wake."], [31, "Hallgrímskirkja Church", "How does the silhouette of a Reykjavík landmark shape the wind around it?"]], [[8, "A shower of particles", "Follow the droplets past the figures, then try the interactive particle shower below."], [2, "Time in grains", "A simple hourglass becomes a particle flow experiment. Follow the grains through the neck."], [4, "Suction and lemons", "Which particles lift off the surface and which ones stay behind?"]], [[218, "Halloween in Paris", "Bats circle the Eiffel Tower as a pale plume climbs through the ironwork."], [127, "Skull Candy", "Follow the streamlines around the eye sockets. A macabre twist on a familiar flow visualisation."], [214, "Stirring the cauldron", "Follow the stirrer through the purple liquid. How long does the surface take to catch up?"]]];
 const mediaPath=n=>({29:'ventilation-sb.mp4',30:'interactive-labs/media/room-resonance-walkthrough-sb.mp4',31:'church-sb.mp4',32:'hydram-sb.mp4'}[n]||'fields/'+n+'.mp4');
 const scene=q('.scene'),screen=q('.scene video'),rail=q('.filmNav'),bar=q('.scrub'),orbit=q('.mvhero');
 let current=0,inScene=false,mode=false,hoverTimer;
@@ -540,7 +360,7 @@ function sync(){
 function showClip(n){
  const clips=movies[idx];current=(n+clips.length)%clips.length;
  const [id,title,body]=clips[current];
- q('.scene .label').textContent='World 0'+(idx+1)+' / '+pad(worlds.length)+'   ·   Film '+pad(current+1)+' / '+pad(clips.length);
+ q('.scene .label').textContent='World '+pad(idx+1)+' / '+pad(worlds.length)+'   ·   Film '+pad(current+1)+' / '+pad(clips.length);
  scene.toggleAttribute('data-long',idx>=6||idx===5);q('.scene h2').innerHTML=worlds[idx][0].replace(' ','<i>')+'</i>';
  q('.scene h3').textContent=title;q('.scene p').textContent=body;
  screen.classList.toggle('uncropped',id>100||[23,15,8].includes(id));
@@ -552,7 +372,7 @@ function populate(){q(".labCorner").hidden=idx!==8;
  let b=document.createElement('button');b.title=title;b.setAttribute('aria-label',title);b.style.backgroundImage='url(fields/'+id+'.jpg)';
  b.onclick=()=>{clearTimeout(hoverTimer);if(j!==current)showClip(j)};
  b.onpointerenter=e=>{if(e.pointerType==='mouse')hoverTimer=setTimeout(b.onclick,260)};
- b.onpointerleave=()=>clearTimeout(hoverTimer);rail.append(b)
+ b.onpointerleave=()=>clearTimeout(hoverTimer);if(id===210||id===219)Object.assign(b.style,{backgroundSize:"contain",backgroundRepeat:"no-repeat"});rail.append(b)
  });showClip(0)
 }
 new IntersectionObserver(([e])=>{inScene=e.isIntersecting;sync()}).observe(scene);
