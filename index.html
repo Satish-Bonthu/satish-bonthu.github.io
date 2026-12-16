@@ -9,12 +9,73 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 @media(max-width:850px){nav{display:none}header{height:60px}.logo svg{width:32px}.logo strong{font-size:14px}.contact{padding:7px 12px;font-size:12px}.between{padding-top:15px;font-size:9px}.between span:nth-child(2){display:none}main,.B main{display:flex;flex-direction:column;gap:26px;padding-top:26px}.identity,.C .identity{width:100%;padding:0}.C .instrument{order:1}.B .instrument{transform:none}.B h1,h1,.C h1{font-size:min(24vw,150px);margin-bottom:21px}.B h1 span{margin-top:.15em}.C h1 span{font-size:.74em}h2{font-size:clamp(23px,5.9vw,31px)}p{font-size:15px;margin-top:12px}.buttons{margin-top:20px;gap:18px;font-size:13px}.primary{padding:11px 16px}.wheel,.B .wheel{width:min(92vw,525px)}.node,.B .node{font-size:min(2.14vw,12px)}.hub,.B .hub{font-size:min(2.55vw,14px)}.ctrl{margin-top:8px;gap:8px}.ctrl .tiny{font-size:9px}.ctrl button{width:34px;height:34px}.variants{position:static;order:3;bottom:9px;z-index:8;background:var(--bg);padding:6px;border-radius:30px;margin:auto;box-shadow:0 2px 24px #001f1c30;white-space:nowrap}.variants label{display:none}.variants button{padding:8px 10px}footer{flex-wrap:wrap;padding-bottom:23px}.works{grid-template-columns:1fr}#work{padding-bottom:100px}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
-<body class=C><div class=hero id=top><canvas id=stream aria-hidden=true></canvas>
-<header><a class=logo href="#top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="21"/><path d="M4 22Q14 8 24 22T44 22M4 27Q14 13 24 27T44 27M7 31Q14 20 24 31T41 31"/><circle cx="31" cy="14" r="3" fill="var(--copper)" stroke="none"/></svg><strong>Satish Bonthu</strong></a><nav><a href="#profile">Profile</a><a href="#work">Work</a><a href="#multiverse">Multiverse</a><a href="research/">Research</a><a href="https://labs.preciouscompute.com/">Precious Labs ↗</a></nav><a class=contact href="https://www.linkedin.com/in/satish-bonthu-cfd-guru/">Get in touch<span>↗</span></a></header>
+<style>.hero{--bg:#071b22;background:radial-gradient(ellipse at 76% 25%,#0b393e70,transparent 55%),radial-gradient(ellipse at 79% 82%,#80502327,transparent 38%),var(--bg)}
+.hero header,.hero footer{position:relative;z-index:3}
+.hero header{height:clamp(66px,8.5svh,90px)}
+.hero nav{gap:clamp(18px,3vw,60px)}
+.hero footer{padding:12px 0;min-height:62px}
+.hero .between{display:none}
+.hero main{position:relative;display:flex;align-items:center;padding:30px 0}
+.hero .identity{padding:0;width:49%;position:relative;z-index:2;pointer-events:none}
+.identity .buttons,.identity p,.identity h2,.identity h1{pointer-events:auto}
+.hero .eyebrow{display:flex;align-items:center;gap:13px;margin-bottom:3.8vh;font:clamp(10px,.78vw,15px) P;letter-spacing:.15em;color:#9dd8c9;text-transform:uppercase}
+.eyebrow:before{content:'';width:34px;height:1px;background:#85cbb9}
+.hero .identity h1{display:table;font-size:min(11vw,18svh);letter-spacing:-.072em;line-height:.87;margin:0 0 3.5vh -.053em;background:linear-gradient(112deg,#fff1c8,#e9c786 57%,#97cbb2);background-clip:text;-webkit-background-clip:text}
+.hero h1 span{font-size:.85em;margin:.08em 0 0 .02em;letter-spacing:-.05em;line-height:1}
+.hero h2{font-size:clamp(22px,2.12vw,44px)}
+.hero p{max-width:min(43ch,38vw);font-size:clamp(15px,1.1vw,22px);line-height:1.53}
+.hero .buttons{margin-top:3.5vh;gap:2vw}
+.hero .buttons a:last-child{color:#c8eadf}
+.hero .buttons a:last-child span{margin-left:6px}
+.hero .instrument{position:absolute;left:74%;top:50%;transform:translate(-50%,-50%);display:block;--size:min(58vw,calc((100svh - 140px)*1.15));width:var(--size)}
+.hero .wheel{width:100%;border-radius:50%;container-type:inline-size}
+.hero .wheel:before{inset:-38%;z-index:-2;opacity:.54;mask-image:radial-gradient(closest-side,transparent 24%,#000 57%,transparent 96%)}
+.hero .wheel:after{position:absolute;content:'';inset:-36%;border-radius:50%;z-index:-2;background:repeating-radial-gradient(closest-side,transparent 0 5.6%,#98eddf21 5.68%,transparent 5.84%);mask-image:linear-gradient(90deg,transparent,#000 38%,#000)}
+.hero .disc{inset:-5%;background:radial-gradient(closest-side,#07171f99 32%,transparent 64%,#06232b30 92%,transparent);box-shadow:0 0 0 1px #86c5bf24,inset 0 0 0 12px #07222b28}
+.hero .dial{opacity:.64}
+.hero .node{background:radial-gradient(ellipse at 26% 0%,color-mix(in srgb,var(--hi) 42%,transparent),#081e2699 76%);box-shadow:inset 0 1px 0 #ffffff29,inset 0 0 0 1px color-mix(in srgb,var(--hi) 52%,transparent),0 8px 34px #00151920;color:#e1ece6;font:clamp(12px,1.85cqw,25px)/1.18 D;transition:background .25s,box-shadow .3s,color .25s}
+.hero .node i{font: .72em P;color:#e7d3a8;letter-spacing:.1em}
+.hero .node:after{border-color:#c7e6e211}
+.hero .node.active,.hero .node:focus-visible{color:white;background:radial-gradient(ellipse at 28% 8%,var(--hi),var(--lo));box-shadow:inset 0 1px #fff6,0 0 0 2px #eed18b,0 0 46px #dbb86b35}
+.hero .hub{font-size:clamp(13px,2cqw,27px);background:radial-gradient(circle at 30% 15%,#1e454a7a,#06181ee6);box-shadow:0 0 0 1px #dabc8099,0 0 0 7px #05212a,0 0 0 8px #71a79e42}
+.hero .hub strong{font-size:4.6em}
+.hero .ctrl{margin:0;position:relative}
+.hero .status{font:10px P;text-transform:uppercase;letter-spacing:.1em;color:#b2cbc6}
+.hero .status:before{content:'●';color:#58c9ac;margin-right:9px}
+.hero .motion{min-width:0}
+.hero .ctrl button{background:#0b2229;color:#e3d6b8}
+.hero .ctrl button:hover{background:#e8ce99;color:#082027}
+.hero .wheel{touch-action:none}
+.hero footer{background:linear-gradient(#071b2211,#071b22ae)}
+@media(min-width:901px){.hero main{min-height:calc(var(--min,0px) + 520px)}.hero .instrument{--size:min(58vw,max(580px,calc((100svh - 145px)*1.15)))}}
+@media(max-width:900px){
+.hero main{display:flex;flex-direction:column;gap:18px;padding:32px 0 8px}
+.hero header{flex-wrap:wrap;height:auto;padding:12px 0 0;gap:10px}
+.hero nav{order:3;width:100%;display:flex;justify-content:space-between;gap:3px;border-top:1px solid #ffffff20;padding:12px 0}
+.hero nav a{font-size:clamp(11px,3.05vw,15px)}
+.hero .identity{width:100%}
+.hero .eyebrow{margin-bottom:18px}
+.hero .identity h1{font-size:min(22vw,126px);margin-bottom:20px}
+.hero h2{font-size:clamp(22px,5.5vw,30px)}
+.hero p{max-width:48ch;font-size:15px}
+.hero .buttons{gap:18px;margin-top:22px;font-size:13px}
+.hero .instrument{position:relative;order:1;left:auto;top:auto;transform:none;width:min(105vw,620px)}
+.hero .node{font-size:clamp(9px,2.36cqw,14px)}
+.hero .hub{font-size:clamp(10px,2.65cqw,16px)}
+.hero .hub b{font-size:1.08em}
+.hero .wheel:before{inset:-28%}
+.hero footer{gap:20px;justify-content:space-between}
+.hero .ctrl{order:-1;width:100%}
+.hero .status{display:none}
+.hero .wheel{touch-action:pan-y}
+}
+@media(max-width:380px){.hero .buttons{gap:10px;font-size:12px}.hero .primary{padding:11px 12px}.hero .ctrl{gap:4px}.hero .ctrl .tiny{min-width:0;flex:1}}
+</style><body class=C><div class=hero id=top><canvas id=stream aria-hidden=true></canvas>
+<header><a class=logo href="#top"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="21"/><path d="M4 22Q14 8 24 22T44 22M4 27Q14 13 24 27T44 27M7 31Q14 20 24 31T41 31"/><circle cx="31" cy="14" r="3" fill="var(--copper)" stroke="none"/></svg><strong>Satish Bonthu</strong></a><nav><a href="consulting/index.html">Work</a><a href="#multiverse">Multiverse</a><a href="research/index.html">Research</a><a href="https://labs.preciouscompute.com/">Precious Labs ↗</a></nav><a class=contact href="https://www.linkedin.com/in/satish-bonthu-cfd-guru/">Get in touch<span>↗</span></a></header>
 <div class=between><span>Reykjavík, Iceland</span><span>Computational physics</span><span>Eight dimensions of CAE</span></div>
-<main><div class=identity><h1>SATISH <span>BONTHU</span></h1><h2>Computational Engineering &amp;<br><strong>Technology Innovation</strong></h2><p>19+ years across the CAE technology ecosystem — bridging engineering, product innovation, business development and strategic advisory.</p><div class=buttons><a class=primary href="#multiverse">Multiverse <span>↓</span></a><a href="https://scholar.google.com/citations?user=nZa6E0YAAAAJ&hl=en">Google Scholar ↗</a></div></div>
-<div class=instrument><div class=wheel role=group aria-label="Eight dimensions of CAE experience. Use left and right arrows to rotate. Escape resets."><div class=disc></div><svg class=dial viewBox="-250 -250 500 500" aria-hidden=true></svg><button class=hub title="Reset to overview" aria-live=polite></button></div><div class=ctrl><button aria-label="Previous dimension">←</button><span class=tiny>Drag to spin · Tap to explore</span><button aria-label="Next dimension">→</button></div></div></main>
-<footer><a href="#profile">Explore my profile ↓</a><a href="career-archive/">Career archive ↗</a><button class=motion>Ⅱ &nbsp; Pause flow</button></footer></div>
+<main><div class=identity><div class=eyebrow>Computational physics</div><h1>SATISH <span>BONTHU</span></h1><h2>Computational Engineering &amp;<br><strong>Technology Innovation</strong></h2><p>19+ years across the CAE technology ecosystem — bridging engineering, product innovation, business development and strategic advisory.</p><div class=buttons><a class=primary href="consulting/index.html">Consulting work <span>↗</span></a><a href="#multiverse">Physics Multiverse <span>↓</span></a></div></div>
+<div class=instrument><div class=wheel role=group aria-label="Eight dimensions of CAE experience. Use left and right arrows to rotate. Escape resets."><div class=disc></div><svg class=dial viewBox="-250 -250 500 500" aria-hidden=true></svg><button class=hub title="Reset to overview" aria-live=polite></button></div></div></main>
+<footer><a href="#profile">Explore my profile ↓</a><div class=ctrl><button aria-label="Previous dimension">←</button><span class=tiny>Eight dimensions · Drag to spin</span><button aria-label="Next dimension">→</button></div><span class=status>Reykjavík, Iceland</span><button class=motion>Ⅱ &nbsp; Pause flow</button></footer></div>
 <style>
 #profile{background:#f6f4ea;color:#102e31;padding:0 6vw 7vw;overflow:hidden}
 #profile .bar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1233;padding:26px 0;color:#25635f}
@@ -46,7 +107,7 @@ body.C{--bg:#0c2128;--ink:#f6f1de;--sub:#c0d3cf;--line:#bad4c33b;--copper:#e5c58
 <canvas aria-hidden="true"></canvas>
 <p>I use computational physics to answer engineering questions. Can the wind ventilate a building? How much can we simplify a model and still predict how sound travels through a room?</p></div>
 <div class="bar"><span>02 &nbsp; / &nbsp; Three dimensions of my work</span><span>Explore the fields ↓</span></div>
-<div class="panels"><article class="study"><video playsinline loop muted preload="none" poster="fields/29.jpg" data-src="ventilation-sb.mp4"></video><small>01 / Computational engineering</small><h3>Model</h3><button aria-label="Play Model footage">▷ Play study</button><p>Can wind ventilate a building? Could a propeller retrofit reduce fuel use? I use CFD to investigate both questions.</p><a href="iceland-cfd/#ventilation">Wind-driven ventilation<span>↗</span></a><a href="iceland-cfd/#engineering">Marine propulsion<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/23.jpg" data-src="fields/23.mp4"></video><small>02 / Scientific research</small><h3>Solve</h3><button aria-label="Play Solve footage">▷ Play study</button><p>I study how to reduce the cost of simulating sound in rooms while keeping the model stable as waves reflect and decay.</p><a href="https://doi.org/10.1002/nme.70295">Structure-preserving models<span>↗</span></a><a href="research/">Explore my research<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/30.jpg" data-src="interactive-labs/media/room-resonance-walkthrough-sb.mp4"></video><small>03 / Technology innovation</small><h3>Innovate</h3><button aria-label="Play Innovate footage">▷ Play study</button><p>I build tools at Precious Labs so you can change a room’s dimensions and see how its resonances shift.</p><a href="https://labs.preciouscompute.com/room-resonance/">Room Resonance Lab<span>↗</span></a><a href="interactive-labs/">Discover Precious Labs<span>↗</span></a></article></div></section>
+<div class="panels"><article class="study"><video playsinline loop muted preload="none" poster="fields/29.jpg" data-src="ventilation-sb.mp4"></video><small>01 / Computational engineering</small><h3>Model</h3><button aria-label="Play Model footage">▷ Play study</button><p>Can wind ventilate a building? Could a propeller retrofit reduce fuel use? I use CFD to investigate both questions.</p><a href="iceland-cfd/index.html#ventilation">Wind-driven ventilation<span>↗</span></a><a href="iceland-cfd/index.html#engineering">Marine propulsion<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/23.jpg" data-src="fields/23.mp4"></video><small>02 / Scientific research</small><h3>Solve</h3><button aria-label="Play Solve footage">▷ Play study</button><p>I study how to reduce the cost of simulating sound in rooms while keeping the model stable as waves reflect and decay.</p><a href="https://doi.org/10.1002/nme.70295">Structure-preserving models<span>↗</span></a><a href="research/index.html">Explore my research<span>↗</span></a></article><article class="study"><video playsinline loop muted preload="none" poster="fields/30.jpg" data-src="interactive-labs/media/room-resonance-walkthrough-sb.mp4"></video><small>03 / Technology innovation</small><h3>Innovate</h3><button aria-label="Play Innovate footage">▷ Play study</button><p>I build tools at Precious Labs so you can change a room’s dimensions and see how its resonances shift.</p><a href="https://labs.preciouscompute.com/room-resonance/">Room Resonance Lab<span>↗</span></a><a href="interactive-labs/">Discover Precious Labs<span>↗</span></a></article></div></section>
 <style>
 #playground{background:radial-gradient(ellipse at 72% 23%,#12464b,transparent 45%),#081c23;padding:5vw 6vw;color:#f6f1de}
 #playground .strip,#playground .caption,#playground .entry{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -304,7 +365,7 @@ for(let [tag,title,time,id] of [
 let a=document.createElement('a');a.className='entry';a.href='https://www.linkedin.com/feed/update/urn:li:activity:'+id+'/';a.target='_blank';a.rel='noopener';a.innerHTML='<small>'+tag+'</small>'+title+'<span>'+time+' ↗</span>';find('reels').append(a)}
 })();
 </script>
-<section id=work><small class=tiny>Computational physics &nbsp; / &nbsp; Selected work</small><h2>From models to decisions.</h2><div class=works><a href="iceland-cfd/#engineering"><small class=tiny>01 &nbsp; / &nbsp; Engineering</small><h3>Propeller retrofits ↗</h3><p>I used CFD to assess how a propeller retrofit could affect a whale-watching vessel’s fuel use and emissions.</p></a><a href="https://doi.org/10.1002/nme.70295"><small class=tiny>02 &nbsp; / &nbsp; Research</small><h3>Stable acoustic models ↗</h3><p>How can a smaller model predict sound decay without introducing artificial growth? Our study examines the role of structure preservation in two-dimensional rooms.</p></a><a href="https://labs.preciouscompute.com/room-resonance/"><small class=tiny>03 &nbsp; / &nbsp; Precious Labs</small><h3>Room Resonance Lab ↗</h3><p>Change the dimensions of a room and explore how its natural frequencies and pressure patterns shift.</p></a></div><div class="extra"><a href="consulting/">Consulting portfolio ↗</a><a href="career-archive/">Career archive ↗</a><a href="fun-projects/">Earlier experiments ↗</a><a href="https://github.com/Satish-Bonthu">GitHub ↗</a></div><a href="#top">Back to the eight dimensions ↑</a></section>
+<section id=work><small class=tiny>Consulting / Selected work</small><h2>Engineering in practice.</h2><div class=works><a href="iceland-cfd/index.html#engineering"><small class=tiny>01 / Marine propulsion</small><h3>Propeller retrofit ↗</h3><p>Could a different propeller improve a whale-watching vessel’s hydrodynamic efficiency?</p></a><a href="iceland-cfd/index.html#cavitation"><small class=tiny>02 / Multiphase flow</small><h3>Heat-pump piping ↗</h3><p>Where do local pressure drops put a heat-pump piping system at risk of cavitation?</p></a><a href="consulting/index.html"><small class=tiny>03 / Portfolio</small><h3>Work by region ↗</h3><p>Explore projects in India, South Korea, Iceland and across Europe.</p></a></div><div class="extra"><a href="career-archive/index.html">Career archive ↗</a><a href="fun-projects/index.html">Earlier experiments ↗</a><a href="https://github.com/Satish-Bonthu">GitHub ↗</a></div><a href="#top">Back to the eight dimensions ↑</a></section>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],wheel=$('.wheel'),hub=$('.hub'),dial=$('.dial'),ctrl=$('.ctrl span'),pi=Math.PI,rad=pi/180,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const data=[
@@ -322,21 +383,21 @@ for(let i=0;i<4;i++)markup+='<circle r="222" fill="none" stroke="'+colors[i][0]+
 markup+='<circle r="158" stroke="currentColor" opacity=".33" stroke-dasharray="1 5" fill="none"/><path d="M-5 -248H5L0 -240Z" fill="var(--copper)"/>';dial.innerHTML=markup;
 let velocity=0,pos=0,target=0,selected=-1,preview=-1,pressed=null,drag=false,stopClick=false,raf=0,hoverLock=false;
 const nodes=data.map(([name],i)=>{let b=document.createElement('button');b.className='node';b.setAttribute('aria-label',name);b.innerHTML='<i>0'+(i+1)+'</i>'+name.replace(' ','<br>');let pair=colors[Math.floor(i/2)];b.style.setProperty('--hi',pair[0]);b.style.setProperty('--lo',pair[1]);wheel.append(b);b.onpointerenter=e=>{if(!pressed&&!hoverLock&&e.pointerType==='mouse'){preview=i;paint()}};b.onpointerleave=()=>{if(!pressed&&preview===i){preview=-1;paint()}};b.onclick=e=>{if(!stopClick||!e.detail)choose(i)};return b});
-function paint(){let i=preview<0?selected:preview;nodes.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(selected===j))});hub.innerHTML=i<0?'<strong>19+</strong><span>Years of CAE<br>Experience</span>':'<b>'+data[i][0]+'</b><span class="detail">'+data[i][2]+'</span>';ctrl.textContent=i<0?'Drag to spin · Tap to explore':('0'+(i+1)+' / '+data[i][1]);hub.setAttribute('aria-label',i<0?'19+ years of CAE experience. Reset':data[i][0]+'. '+data[i][2]+' Reset to overview')}
+function paint(){let i=preview<0?selected:preview;nodes.forEach((b,j)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(selected===j))});hub.innerHTML=i<0?'<strong>19+</strong><span>Years of CAE<br>Experience</span>':'<b>'+data[i][0]+'</b><span class="detail">'+data[i][2]+'</span>';ctrl.textContent=i<0?'Eight dimensions · Drag to spin':('0'+(i+1)+' / '+data[i][1]);hub.setAttribute('aria-label',i<0?'19+ years of CAE experience. Reset':data[i][0]+'. '+data[i][2]+' Reset to overview')}
 function place(){nodes.forEach((b,i)=>{let a=(202.5+i*45+pos)*rad;b.style.transform='translate('+Math.cos(a)*151+'%, '+Math.sin(a)*151+'%)'});dial.style.transform='rotate('+pos+'deg)';dial.lastElementChild.setAttribute("transform","rotate("+(-pos)+")")}
 function glide(){velocity=(velocity+.105*(target-pos))*.63;pos+=velocity;if(reduce||(Math.abs(pos-target)<.055&&Math.abs(velocity)<.08)){pos=target;velocity=0;raf=0}else raf=requestAnimationFrame(glide);place()}
 function choose(i){cancelAnimationFrame(raf);velocity=0;selected=i;preview=-1;let dest=i<0?0:67.5-45*i;target=dest+360*Math.round((pos-dest)/360);hoverLock=true;paint();glide()}
 function step(d){choose(selected<0?(d===1?2:1):(selected+d+8)%8)}
 hub.onclick=()=>choose(-1);$('.ctrl button').onclick=()=>step(-1);$('.ctrl button:last-child').onclick=()=>step(1);
-$('.instrument').onkeydown=e=>{if(e.key==='Escape')choose(-1);if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
+$('.hero').onkeydown=e=>{if(!e.target.closest('.instrument,.ctrl'))return;if(e.key==='Escape')choose(-1);if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
 function angle(e){let r=wheel.getBoundingClientRect();return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2)/rad}
-wheel.onpointerdown=e=>{if(e.button||hub.contains(e.target))return;stopClick=false;pressed={id:e.pointerId,a:angle(e),x:e.clientX,y:e.clientY};drag=false};
+wheel.onpointercancel=()=>{pressed=null;drag=false;choose(selected)};wheel.onpointerdown=e=>{if(e.button||hub.contains(e.target))return;stopClick=false;pressed={id:e.pointerId,a:angle(e),x:e.clientX,y:e.clientY};drag=false};
 wheel.onpointermove=e=>{if(!pressed&&!raf&&hoverLock&&e.pointerType==="mouse"){hoverLock=false;preview=nodes.indexOf(e.target.closest(".node"));paint()}if(!pressed||pressed.id!==e.pointerId)return;let a=angle(e);if(!drag&&Math.hypot(e.clientX-pressed.x,e.clientY-pressed.y)>6){drag=true;wheel.setPointerCapture(e.pointerId);cancelAnimationFrame(raf);hoverLock=true}if(drag){pos+=(a-pressed.a+540)%360-180;pressed.a=a;place();let i=((Math.round((67.5-pos)/45)%8)+8)%8;if(i!==preview){preview=i;paint()}}};
 function end(e){if(!pressed||e.pointerId!==pressed.id)return;pressed=null;if(drag){stopClick=true;choose(((Math.round((67.5-pos)/45)%8)+8)%8);drag=false;setTimeout(()=>stopClick=false,100)}}
 window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);place();paint();
 const canvas=$('#stream'),ctx=canvas.getContext('2d');let W,H,phase=0,paused=reduce,variant=0,last=0,frame;
 function resize(){let k=Math.min(devicePixelRatio,1.5);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*k;canvas.height=H*k;ctx.setTransform(k,0,0,k,0,0);draw()}
-function draw(){ctx.clearRect(0,0,W,H);let dark=variant===2,mid=W<851?.7:dark?.26:.73;let y0=H*(W<851?.69:.52);let c=mid*W;let mx=Math.min(1,W/980);let g=ctx.createLinearGradient(0,0,W,0);let color=dark?'113,208,181':'18,122,105';[0,.22,.55,.8,1].forEach(x=>g.addColorStop(x,'rgba('+color+','+(.018+(dark?.19:.129)*Math.exp(-((x-mid)**2)/.042))+')'));ctx.lineWidth=.85;
+function draw(){ctx.clearRect(0,0,W,H);let dark=variant===2,mid=W<851?.7:dark?.714:.73;let y0=H*(W<851?.69:.52);let c=mid*W;let mx=Math.min(1,W/980);let g=ctx.createLinearGradient(0,0,W,0);let color=dark?'113,208,181':'18,122,105';[0,.22,.55,.8,1].forEach(x=>g.addColorStop(x,'rgba('+color+','+(.018+(dark?.19:.129)*Math.exp(-((x-mid)**2)/.042))+')'));ctx.lineWidth=.85;
 for(let i=-18;i<=18;i++){let f=i/18;function curve(x){let u=(x-c)/(W*.195);return y0+f*H*.115+Math.sign(i||1)*(1.1-Math.abs(f)*.48)*Math.exp(-u*u)*Math.min(W*.31,H*.31)+mx*42*Math.sin(6*x/W+phase*.24+f*1.7)}
 ctx.beginPath();for(let x=0;x<=W+5;x+=5)ctx.lineTo(x,curve(x));ctx.strokeStyle=g;ctx.stroke();let x=((phase*.045*(1.25+f*.32)+i*.618+36)%1)*W;if(Math.abs(x/W-mid)<.34){ctx.fillStyle=dark?'#c0d8a49c':'#99521d73';ctx.beginPath();ctx.arc(x,curve(x),1.6,0,7);ctx.fill()}}}
 function animate(t){if(paused)return;if(scrollY<H&&t-last>33){phase+=Math.min(.08,(t-last)/1000);last=t;draw()}frame=requestAnimationFrame(animate)}
