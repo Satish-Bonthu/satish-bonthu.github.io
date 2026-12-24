@@ -1,137 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore An Acoustic Christmas, didgeridoo resonance and a mirrored room in Satish Bonthu’s Fun Corner.">
+  <meta name="theme-color" content="#061a21">
+  <title>An Acoustic Christmas | Satish Bonthu</title>
+  <meta name="description" content="Watch a sound pulse travel down 384 Christmas lights and its echo climb back up. Explore reflections, interference and music on an interactive tree.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Satish Bonthu · Fun Corner">
+  <meta property="og:site_name" content="Precious Compute">
   <meta property="og:title" content="An Acoustic Christmas">
-  <meta property="og:description" content="A sound wave travels down a Christmas tree. Its echo lights the way back up. Explore 384 lights, two stars and the sound of a room.">
+  <meta property="og:description" content="Watch a sound pulse travel down 384 Christmas lights and its echo climb back up. Explore reflections, interference and music on an interactive tree.">
   <meta property="og:image" content="https://satish-bonthu.github.io/fun-projects/Acoustic_Christmas_Cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="A gold and ice-blue sound wave lights the 13 turns of a Christmas tree.">
   <meta name="twitter:card" content="summary_large_image">
   <script>
-    // The branded Fun Corner redirect preserves the fragment. Only this fixed link opens the player.
-    function openChristmas() {
-      if (location.hash.split(/[?&]/, 1)[0].toLowerCase() === '#christmas') {
-        location.replace('https://acoustic-christmas-384.seoulsatisoul.chatgpt.site/#mode=ripples&kind=pulse&floor=true');
-      }
-    }
-    openChristmas();
-    window.addEventListener('hashchange', openChristmas);
+    // The main link and the original #christmas bookmark both open the echo.
+    location.replace('https://acoustic-christmas-384.seoulsatisoul.chatgpt.site/#mode=ripples&kind=pulse&floor=true');
   </script>
-  <title>Fun Corner | Satish Bonthu</title>
-  <link rel="stylesheet" href="../portfolio.css?v=field-notes">
   <style>
-    .page-hero { padding-block: clamp(1rem, 2.6vw, 2.3rem); }
-    .page-hero h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); }
-    #fun { padding-top: clamp(1.25rem, 2.7vw, 2.1rem); }
-    #christmas {
-      display: grid;
-      grid-template-columns: minmax(0,1fr) 36%;
-      align-items: stretch;
-      overflow: hidden;
-      background: linear-gradient(105deg, #061722, #092d3b);
-      color: #e2f0ef;
-      margin-bottom: 1.8rem;
-      border-radius: .8rem;
-    }
-    #christmas .invitation { padding: clamp(1.45rem, 4vw, 3.5rem); align-self: center; }
-    #christmas .season { color: #a9d5cf; font-size: .84rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 1rem; }
-    #christmas h2 { background: none; color: #fffae8; font-size: clamp(2.15rem, 4.35vw, 3.85rem); letter-spacing: -.035em; }
-    #christmas h2 em { color: #ffda92; }
-    #christmas .invitation > p:not(.season) { max-width: 43ch; font-size: clamp(1rem, 1.32vw, 1.13rem); }
-    #christmas .launch { display: flex; gap: 1rem 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 1.65rem; }
-    #christmas a { color: #b7e7de; }
-    #christmas .launch a:first-child {
-      color: #09202c; background: #ffdb95;
-      font-weight: 650; border-radius: .45rem;
-      padding: .72rem 1.15rem; text-decoration: none;
-    }
-    #christmas .launch a:first-child:hover { background: #fff0c8; }
-    #christmas a:focus-visible { outline-color: #f9d591; }
-    #christmas .tree-art { display: block; position: relative; width: 100%; aspect-ratio: .99; align-self: center; }
-    #christmas img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
-    #christmas .tree-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, #082634, transparent 22%); }
-    @media(max-width: 47rem) {
-      #christmas { grid-template-columns: minmax(0, 1fr); background: #051824; }
-      #christmas .tree-art { order: -1; justify-self: center; width: min(100%, 18rem); }
-      #christmas .tree-art::after { background: linear-gradient(to top, #051824, transparent 12%), linear-gradient(to right, #051824, transparent 15%, transparent 86%, #051824); }
-      #christmas .invitation { padding-top: .65rem; }
-      #christmas .season { margin-bottom: .65rem; font-size: .78rem; }
-      #christmas .launch { margin-top: 1.2rem; }
-    }
+    :root { color-scheme: dark; background: #061a21; color: #f4efdd; font: 100%/1.5 system-ui, sans-serif; }
+    body { display: grid; place-items: center; margin: 0; min-height: 100vh; min-height: 100svh; }
+    main { width: min(60rem, 94%); text-align: center; padding-block: 1.25rem; }
+    img { display: block; width: 100%; height: auto; border-radius: 1rem; }
+    a { color: #bfe5e0; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #ffda92; outline-offset: 5px; }
+    .play { display: inline-block; padding: .75rem 1.25rem; background: #ffda92; color: #061a21; border-radius: .5rem; font-weight: 600; text-decoration: none; }
+    p { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; justify-content: center; margin: 1.35rem 0 0; }
   </style>
 </head>
 <body>
-  <header>
-    <nav class="wrap" aria-label="Portfolio">
-      <a href="../index.html" target="_blank" rel="noopener">Home</a>
-      <a href="../research/index.html" target="_blank" rel="noopener">PhD Research</a>
-      <a href="../consulting/index.html" target="_blank" rel="noopener">Consulting</a>
-      <a href="../interactive-labs/index.html" target="_blank" rel="noopener">Interactive Labs</a>
-      <a href="../career-archive/index.html" target="_blank" rel="noopener" aria-current="location">Grand Repo</a>
-    </nav>
-    <div class="wrap page-hero"><h1>Fun Corner</h1></div>
-  </header>
-  <main class="wrap">
-    <section id="fun">
-      <div id="christmas" role="region" aria-labelledby="christmas-title">
-        <div class="invitation">
-          <p class="season">Interactive acoustics</p>
-          <h2 id="christmas-title">An Acoustic <em>Christmas</em></h2>
-          <p>What would an echo look like? Follow a pulse from the star through 384 lights. Switch off the floor reflection and see which lights go quiet.</p>
-          <div class="launch">
-            <a href="https://acoustic-christmas-384.seoulsatisoul.chatgpt.site/#mode=ripples&amp;kind=pulse&amp;floor=true">Watch the echo</a>
-            <a href="https://acoustic-christmas-384.seoulsatisoul.chatgpt.site/#mode=carol">Light the tree with music</a>
-          </div>
-        </div>
-        <a class="tree-art" href="https://acoustic-christmas-384.seoulsatisoul.chatgpt.site/#mode=ripples&amp;kind=pulse&amp;floor=true" tabindex="-1" aria-hidden="true"><img src="Acoustic_Christmas_Cover.png" width="1200" height="630" fetchpriority="high" alt=""></a>
-      </div>
-      <div class="reading"><p>Short experiments in acoustics and simulation. For interactive work, see <a href="../interactive-labs/index.html" target="_blank" rel="noopener">Interactive Labs</a>.</p></div>
-      <div class="cards">
-        <article>
-          <p class="category">Acoustics</p>
-          <h3>Didgeridoo resonance</h3>
-          <dl class="case-details">
-            <dt>Problem</dt>
-            <dd>How does bore geometry shape an instrument’s resonances?</dd>
-            <dt>Proposed solution</dt>
-            <dd>Compare bore shapes, including a snake-shaped design.</dd>
-            <dt>How it was approached</dt>
-            <dd>Explore the acoustic modes of the proposed bore geometries.</dd>
-            <dt>Level of difficulty</dt>
-            <dd>Intermediate · Bends and length affect the domain geometry.</dd>
-            <dt>Value and takeaway</dt>
-            <dd>Makes it easier to explore how geometry influences resonance.</dd>
-          </dl>
-          <p class="case-status">Demonstration only · Unreviewed experiment. Constructive feedback is welcome.</p>
-        </article>
-        <article>
-          <p class="category">Ray optics</p>
-          <h3>Tokarsky’s unilluminable room</h3>
-          <dl class="case-details">
-            <dt>Problem</dt>
-            <dd>Can a point source illuminate every location in a mirrored room?</dd>
-            <dt>Proposed solution</dt>
-            <dd>Use ray tracing to explore this geometric puzzle.</dd>
-            <dt>How it was approached</dt>
-            <dd>Simulate reflected light paths in Tokarsky’s room.</dd>
-            <dt>Level of difficulty</dt>
-            <dd>Intermediate · Repeated reflections depend on the exact geometry.</dd>
-            <dt>Value and takeaway</dt>
-            <dd>Makes the geometry behind the paradox easier to explore.</dd>
-          </dl>
-          <p class="case-status">Demonstration only · Unreviewed visualization. Constructive feedback is welcome.</p>
-        </article>
-      </div>
-    </section>
+  <main>
+    <img src="Acoustic_Christmas_Cover.png" alt="An Acoustic Christmas. What does a sound wave look like?" width="1200" height="630">
+    <p>
+      <a class="play" href="https://acoustic-christmas-384.seoulsatisoul.chatgpt.site/#mode=ripples&amp;kind=pulse&amp;floor=true">Open An Acoustic Christmas</a>
+      <a href="https://acoustic-christmas-384.seoulsatisoul.chatgpt.site/pulse.mp4">Watch the video</a>
+    </p>
   </main>
-  <footer class="wrap">
-    <a href="https://github.com/Satish-Bonthu" target="_blank" rel="noopener">Satish Bonthu on GitHub</a>
-  </footer>
 </body>
 </html>
